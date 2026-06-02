@@ -1,0 +1,5 @@
+{
+  "doc_type": "medication_record",
+  "summary": "Drug chart with nebulisation and IV fluid details noted.",
+  "legibility": "medium"
+}

@@ -1,0 +1,64 @@
+{
+  "ocr_text": "PROCEDURE CHART\n\nWeight: 7.6 kg\n\nDepartment: Internal Medicine\n\nDate 26/8/26 27/7/26 28/7/26\n\nProcedures\n\nIV Cannulization yes 18G yes 18G yes 18G\n\nN.G. Tube Insertion yes 18G yes 18G\n\nFoley's Catheterisation yes 16F yes 16F yes 16F\n\nL.P.\n\nI.C.D.\n\nC.V.P.\n\nIntubation\n\nP.D.\n\nPhototherapy\n\nUrine C/S. yes yes\n\nBlood C/S. yes yes\n\nPB Sets & Vein O Line yes (100ml) yes yes yes\n\nOxygen yes\n\nVentilator\n\nBubble CPAP\n\nNPO2\n\nHFNC\n\nViral Serology/Study\n\nBone marrow yes\n\nUSG/ECHO\n\nTapping\n\nBlood Transfusion\n\nDressing\n\nSignature",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Weight",
+      "value": "7.6 kg",
+      "quote": "Weight: 7.6 kg"
+    },
+    {
+      "name": "Department",
+      "value": "Internal Medicine",
+      "quote": "Department: Internal Medicine"
+    },
+    {
+      "name": "Date",
+      "value": "26/8/26, 27/7/26, 28/7/26",
+      "quote": "Date 26/8/26 27/7/26 28/7/26"
+    },
+    {
+      "name": "IV Cannulization",
+      "value": "yes 18G, yes 18G, yes 18G",
+      "quote": "IV Cannulization yes 18G yes 18G yes 18G"
+    },
+    {
+      "name": "N.G. Tube Insertion",
+      "value": "yes 18G, yes 18G",
+      "quote": "N.G. Tube Insertion yes 18G yes 18G"
+    },
+    {
+      "name": "Foley's Catheterisation",
+      "value": "yes 16F, yes 16F, yes 16F",
+      "quote": "Foley's Catheterisation yes 16F yes 16F yes 16F"
+    },
+    {
+      "name": "Urine C/S.",
+      "value": "yes, yes",
+      "quote": "Urine C/S. yes yes"
+    },
+    {
+      "name": "Blood C/S.",
+      "value": "yes, yes",
+      "quote": "Blood C/S. yes yes"
+    },
+    {
+      "name": "PB Sets & Vein O Line",
+      "value": "yes (100ml), yes, yes, yes",
+      "quote": "PB Sets & Vein O Line yes (100ml) yes yes yes"
+    },
+    {
+      "name": "Oxygen",
+      "value": "yes",
+      "quote": "Oxygen yes"
+    },
+    {
+      "name": "Bone marrow",
+      "value": "yes",
+      "quote": "Bone marrow yes"
+    }
+  ],
+  "notes": "Some procedures are marked as 'yes' indicating they were performed.",
+  "page_no": 15,
+  "cache_key": "extract_v1_b124fcbc58cc4a7c"
+}

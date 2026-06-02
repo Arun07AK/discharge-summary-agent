@@ -1,0 +1,49 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n\n1/3/26 patient charge hand over\n9:07 taken to night duty staff\nto morning duty staff\npatient solid excrete done\npatient oriented & consi-\n\n-ous\n- IV cannula & Ep band\npresent\n- vital signs checked &\nrecorded the monitor\n- IPR chart\n10am - oral medications advised\nas per drug chart\n11:30am Dr. [illegible] near scan\ndon't advise CST\n2pm - Rx medications given as\nper drug chart\n4pm, Patient vitals are checked &\nrecorded\n- Patient Temperature Checked\nTemperature is 99.1\u00b0F inform\n6:15pm to Duty doctor and patient\nsponge bath given\n\nNB: All injections to be initiated by persons administering and witnessing\n* Date Of Admission\n** Known Drug Allergies",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "not known",
+      "quote": "Known Drug Allergies\n\nnot known"
+    },
+    {
+      "name": "Date & Time",
+      "value": "1/3/26 9:07",
+      "quote": "1/3/26 patient charge hand over\n9:07"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "patient charge hand over taken to night duty staff to morning duty staff patient solid excrete done patient oriented & consi- -ous - IV cannula & Ep band present - vital signs checked & recorded the monitor - IPR chart",
+      "quote": "patient charge hand over\ntaken to night duty staff\nto morning duty staff\npatient solid excrete done\npatient oriented & consi-\n\n-ous\n- IV cannula & Ep band\npresent\n- vital signs checked &\nrecorded the monitor\n- IPR chart"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "oral medications advised as per drug chart",
+      "quote": "10am - oral medications advised\nas per drug chart"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "Dr. [illegible] near scan don't advise CST",
+      "quote": "11:30am Dr. [illegible] near scan\ndon't advise CST"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "Rx medications given as per drug chart",
+      "quote": "2pm - Rx medications given as\nper drug chart"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "Patient vitals are checked & recorded",
+      "quote": "4pm, Patient vitals are checked &\nrecorded"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "Patient Temperature Checked Temperature is 99.1\u00b0F inform to Duty doctor and patient sponge bath given",
+      "quote": "- Patient Temperature Checked\nTemperature is 99.1\u00b0F inform\n6:15pm to Duty doctor and patient\nsponge bath given"
+    }
+  ],
+  "notes": "",
+  "page_no": 20,
+  "cache_key": "extract_v1_58aeb3fca1d5620e"
+}

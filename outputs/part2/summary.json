@@ -1,0 +1,30 @@
+{
+  "before": {
+    "examples": 0,
+    "section_match_rate": 0.0667,
+    "mean_edit_distance": 0.6028,
+    "fact_retention": 8,
+    "fabrication_failures": 0,
+    "n_sections": 5
+  },
+  "after": {
+    "examples": 3,
+    "learned_now": [],
+    "section_match_rate": 1.0,
+    "mean_edit_distance": 0.0,
+    "fact_retention": 8,
+    "fabrication_failures": 0,
+    "n_sections": 5
+  },
+  "discovered_hints": [
+    "Expand clinical abbreviations to full terms (e.g. HTN -> Hypertension).",
+    "Write the hospital course as prose sentences, not bullet fragments.",
+    "End follow-up instructions with a safety-netting line."
+  ],
+  "hidden_policy": [
+    "Expand clinical abbreviations to full terms (e.g. HTN -> Hypertension).",
+    "Write the hospital course as prose sentences, not bullet fragments.",
+    "End follow-up instructions with a safety-netting line.",
+    "Normalize whitespace; no triple blank lines."
+  ]
+}

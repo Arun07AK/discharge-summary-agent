@@ -1,0 +1,17 @@
+# Secrets — NEVER commit
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Outputs are generated; keep the directory, ignore large/per-run artifacts
+# (we DO commit the shipped patient2 cache + drafts as deliverables — see README)
+outputs/**/pages/*.png
+
+# OS
+.DS_Store

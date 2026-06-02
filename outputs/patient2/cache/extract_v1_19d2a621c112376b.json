@@ -1,0 +1,209 @@
+{
+  "ocr_text": "NURSING ASSESSMENT\nON ADMISSION\n\nDate & Time of Nursing Initial Assessment: 26-2-26  6:10 PM\nGeneral Consent Signed: Yes / No\n\nVital Signs\nTemp 98\u00b0F\nPulse : 116 b /Min\nResp : 22 b /Min\nBP : 87/50\nHeight\nWeight 75KG\nBlood Group\nSPO2 (if required) 98\nGRBS (if required) 443\n\nComplaints during admission and its duration\nFever, altered consciousness since 3 days\n\nNeurological\nOriented: Yes / No\nSpeech : Clear / Slurred\nLevel of Consciousness\nConscious / Semiconscious/ Unconscious\nVisual Impairment : None / Wears Spectacles / Blind-L R\nExtremity Strength : Equal / Unequal\nPupils : Equal / Unequal / Reactive / Sluggish\nHearing Impairment : None / Uses Aids / Deaf - L - R\nPain : Yes / No\nLocation : Body\n\nPain Scale\n0 No Pain\n2 Little Pain\n4 Mild Pain\n6 Moderate Pain\n8 Severe Pain\n10 Worst Pain\n\nAirway / Breathing\nAirway : Clear / Obstructed\nDyspnea : Present / Absent\nCough : Yes / No\nWheezing : Yes / No\nSputum : Yes / No\n\nCirculation\nEdema : Present / Absent\nLocation of Edema\nCapillary refill : < 3 Secs / > 3 Secs\nSkin Perfusion : Warm / Dry / Cool / Diaphoretic\n\nSkin & Mucous Membrane\nColour : Fresh / Pale / Flushed / Cyanotic / Jaundiced\nTurgor : Good / Fair / Poor\nTemp : Cool / Warm / /Hot\nMucous membrane: Intact / Impaired\nMoisture : Dry / Clammy\nCondition : Pink / Pale / Moist / Dry\n\nGastrointestinal\nLoss of Appetite : Yes / No\nNausea / Vomiting / Diarrhoea / Constipation\nAbdomen : Soft / Firm / Tender / Distention / Expelling Flatus\nSwallowing difficulty : Yes / No\n\nGenitourinary\nDysuria :Yes / No\nFrequency :\nIncontinence : Yes / No\nHematuria : Yes / No\n\nAny Drug Allergy\nNOT known",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Date & Time of Nursing Initial Assessment",
+      "value": "26-2-26 6:10 PM",
+      "quote": "Date & Time of Nursing Initial Assessment: 26-2-26  6:10 PM"
+    },
+    {
+      "name": "General Consent Signed",
+      "value": "Yes",
+      "quote": "General Consent Signed: Yes / No"
+    },
+    {
+      "name": "Temperature",
+      "value": "98\u00b0F",
+      "quote": "Temp 98\u00b0F"
+    },
+    {
+      "name": "Pulse",
+      "value": "116 b /Min",
+      "quote": "Pulse : 116 b /Min"
+    },
+    {
+      "name": "Respiration",
+      "value": "22 b /Min",
+      "quote": "Resp : 22 b /Min"
+    },
+    {
+      "name": "Blood Pressure",
+      "value": "87/50",
+      "quote": "BP : 87/50"
+    },
+    {
+      "name": "Weight",
+      "value": "75KG",
+      "quote": "Weight 75KG"
+    },
+    {
+      "name": "SPO2",
+      "value": "98",
+      "quote": "SPO2 (if required) 98"
+    },
+    {
+      "name": "GRBS",
+      "value": "443",
+      "quote": "GRBS (if required) 443"
+    },
+    {
+      "name": "Complaints",
+      "value": "Fever, altered consciousness since 3 days",
+      "quote": "Fever, altered consciousness since 3 days"
+    },
+    {
+      "name": "Oriented",
+      "value": "Yes",
+      "quote": "Oriented: Yes / No"
+    },
+    {
+      "name": "Speech",
+      "value": "Clear",
+      "quote": "Speech : Clear / Slurred"
+    },
+    {
+      "name": "Level of Consciousness",
+      "value": "Conscious",
+      "quote": "Level of Consciousness\nConscious / Semiconscious/ Unconscious"
+    },
+    {
+      "name": "Visual Impairment",
+      "value": "None",
+      "quote": "Visual Impairment : None / Wears Spectacles / Blind-L R"
+    },
+    {
+      "name": "Extremity Strength",
+      "value": "Equal",
+      "quote": "Extremity Strength : Equal / Unequal"
+    },
+    {
+      "name": "Pupils",
+      "value": "Equal",
+      "quote": "Pupils : Equal / Unequal / Reactive / Sluggish"
+    },
+    {
+      "name": "Hearing Impairment",
+      "value": "None",
+      "quote": "Hearing Impairment : None / Uses Aids / Deaf - L - R"
+    },
+    {
+      "name": "Pain",
+      "value": "Yes",
+      "quote": "Pain : Yes / No"
+    },
+    {
+      "name": "Pain Location",
+      "value": "Body",
+      "quote": "Location : Body"
+    },
+    {
+      "name": "Airway",
+      "value": "Clear",
+      "quote": "Airway : Clear / Obstructed"
+    },
+    {
+      "name": "Dyspnea",
+      "value": "Present",
+      "quote": "Dyspnea : Present / Absent"
+    },
+    {
+      "name": "Cough",
+      "value": "Yes",
+      "quote": "Cough : Yes / No"
+    },
+    {
+      "name": "Wheezing",
+      "value": "No",
+      "quote": "Wheezing : Yes / No"
+    },
+    {
+      "name": "Sputum",
+      "value": "Yes",
+      "quote": "Sputum : Yes / No"
+    },
+    {
+      "name": "Edema",
+      "value": "Absent",
+      "quote": "Edema : Present / Absent"
+    },
+    {
+      "name": "Capillary Refill",
+      "value": "< 3 Secs",
+      "quote": "Capillary refill : < 3 Secs / > 3 Secs"
+    },
+    {
+      "name": "Skin Perfusion",
+      "value": "Warm",
+      "quote": "Skin Perfusion : Warm / Dry / Cool / Diaphoretic"
+    },
+    {
+      "name": "Colour",
+      "value": "Fresh",
+      "quote": "Colour : Fresh / Pale / Flushed / Cyanotic / Jaundiced"
+    },
+    {
+      "name": "Turgor",
+      "value": "Good",
+      "quote": "Turgor : Good / Fair / Poor"
+    },
+    {
+      "name": "Temperature",
+      "value": "Warm",
+      "quote": "Temp : Cool / Warm / /Hot"
+    },
+    {
+      "name": "Mucous Membrane",
+      "value": "Intact",
+      "quote": "Mucous membrane: Intact / Impaired"
+    },
+    {
+      "name": "Moisture",
+      "value": "Dry",
+      "quote": "Moisture : Dry / Clammy"
+    },
+    {
+      "name": "Condition",
+      "value": "Pink",
+      "quote": "Condition : Pink / Pale / Moist / Dry"
+    },
+    {
+      "name": "Loss of Appetite",
+      "value": "Yes",
+      "quote": "Loss of Appetite : Yes / No"
+    },
+    {
+      "name": "Abdomen",
+      "value": "Soft",
+      "quote": "Abdomen : Soft / Firm / Tender / Distention / Expelling Flatus"
+    },
+    {
+      "name": "Swallowing Difficulty",
+      "value": "Yes",
+      "quote": "Swallowing difficulty : Yes / No"
+    },
+    {
+      "name": "Dysuria",
+      "value": "Yes",
+      "quote": "Dysuria :Yes / No"
+    },
+    {
+      "name": "Incontinence",
+      "value": "Yes",
+      "quote": "Incontinence : Yes / No"
+    },
+    {
+      "name": "Hematuria",
+      "value": "No",
+      "quote": "Hematuria : Yes / No"
+    },
+    {
+      "name": "Any Drug Allergy",
+      "value": "NOT known",
+      "quote": "Any Drug Allergy\nNOT known"
+    }
+  ],
+  "notes": "Result marked awaited",
+  "page_no": 16,
+  "cache_key": "extract_v1_19d2a621c112376b"
+}

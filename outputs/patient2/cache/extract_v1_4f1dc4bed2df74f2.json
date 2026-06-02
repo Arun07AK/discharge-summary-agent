@@ -1,0 +1,34 @@
+{
+  "ocr_text": "INVESTIGATION CHECKLIST\n\nDate       Time    Investigation Name    Remarks    Staff Name\n1/3/26    7am     CBC S. [illegible]    inform     -\n",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Date",
+      "value": "1/3/26",
+      "quote": "1/3/26"
+    },
+    {
+      "name": "Time",
+      "value": "7am",
+      "quote": "7am"
+    },
+    {
+      "name": "Investigation Name",
+      "value": "CBC S. [illegible]",
+      "quote": "CBC S. [illegible]"
+    },
+    {
+      "name": "Remarks",
+      "value": "inform",
+      "quote": "inform"
+    },
+    {
+      "name": "Staff Name",
+      "value": "-",
+      "quote": "-"
+    }
+  ],
+  "notes": "The investigation name includes an illegible part.",
+  "page_no": 5,
+  "cache_key": "extract_v1_4f1dc4bed2df74f2"
+}

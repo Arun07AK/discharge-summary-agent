@@ -1,0 +1,29 @@
+{
+  "ocr_text": "CASE RECORD\n/ ADMISSION RECORD (1)\n\nInformants: Referred by : Dr.\n\nChief Complaints : C/o Fever\nGeneralized weakness. Since 3 days\nMyalgia.\n\nHistory of Present Illness : Patient on his Regular medication\nGradually c/o Fever, Myalgia, Generalized weakn.\nfor further & came to our hospital\n\nPast History / Drug History: K/C/o T2DM (on Ayurvedic Medication)\nHbA1C - 13.9% (outside report)\n\nAllergic History: Not Known",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Chief Complaints",
+      "value": "Fever, Generalized weakness, Myalgia",
+      "quote": "C/o Fever\nGeneralized weakness. Since 3 days\nMyalgia."
+    },
+    {
+      "name": "History of Present Illness",
+      "value": "Patient on his Regular medication, Gradually c/o Fever, Myalgia, Generalized weakness, came to hospital",
+      "quote": "Patient on his Regular medication\nGradually c/o Fever, Myalgia, Generalized weakn.\nfor further & came to our hospital"
+    },
+    {
+      "name": "Past History / Drug History",
+      "value": "T2DM (on Ayurvedic Medication), HbA1C - 13.9%",
+      "quote": "K/C/o T2DM (on Ayurvedic Medication)\nHbA1C - 13.9% (outside report)"
+    },
+    {
+      "name": "Allergic History",
+      "value": "Not Known",
+      "quote": "Not Known"
+    }
+  ],
+  "notes": "The patient has a history of Type 2 Diabetes Mellitus and is on Ayurvedic medication.",
+  "page_no": 46,
+  "cache_key": "extract_v1_738e0b0133a42395"
+}

@@ -1,0 +1,79 @@
+{
+  "ocr_text": "ER OBSERVATION CHART(1)\n\nMRN: [illegible] \nER [checked] OP [unchecked]\nDiagnosis: DKA\n\nTriage Category\nRed Yellow [checked] Green\nMLC No-\n\nTime of arrival\nER Doctor: Time of response 6:14 pm\nTime of response 6:14 pm\n\nVITAL PARAMETERS\n\nTime 6:14 pm\nPulse 116 b/m\nBP 87/50\nTemp 98\u00b0F\nSaO2 on air 96%\nGCS 15/15\n\nTime 6:14 pm\nSao2 Oxygen [blank]\nRR 22 b/m\nUrine output (ml/hr) [blank]\nBlood Glucose 443 mg/dl\nPain score 4/10\n\nProcedures\n-> IV Cannulisation done in left hand 20g\n\nPain scale 4/10\n\nInvestigations:\n(Lab,Radiology,Pathology,others)\nCBL, creat, SE, ABG, urine [illegible]\nECG\n\nTime (patient /sample) sent\nReport sent & [illegible]\n\nTime (patient /report) received\nReport Received\n\nReferred To:\nSpecialty [blank]\nSpecialty [blank]\nSpecialty [blank]\n\nother orders: [blank]\n\nNote: If score is> 2 please speak to consultant",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Diagnosis",
+      "value": "DKA",
+      "quote": "Diagnosis: DKA"
+    },
+    {
+      "name": "Triage Category",
+      "value": "Yellow",
+      "quote": "Triage Category\nRed Yellow [checked] Green"
+    },
+    {
+      "name": "Time of arrival",
+      "value": "6:14 pm",
+      "quote": "Time of response 6:14 pm"
+    },
+    {
+      "name": "Pulse",
+      "value": "116 b/m",
+      "quote": "Pulse 116 b/m"
+    },
+    {
+      "name": "BP",
+      "value": "87/50",
+      "quote": "BP 87/50"
+    },
+    {
+      "name": "Temperature",
+      "value": "98\u00b0F",
+      "quote": "Temp 98\u00b0F"
+    },
+    {
+      "name": "SaO2 on air",
+      "value": "96%",
+      "quote": "SaO2 on air 96%"
+    },
+    {
+      "name": "GCS",
+      "value": "15/15",
+      "quote": "GCS 15/15"
+    },
+    {
+      "name": "RR",
+      "value": "22 b/m",
+      "quote": "RR 22 b/m"
+    },
+    {
+      "name": "Blood Glucose",
+      "value": "443 mg/dl",
+      "quote": "Blood Glucose 443 mg/dl"
+    },
+    {
+      "name": "Pain score",
+      "value": "4/10",
+      "quote": "Pain score 4/10"
+    },
+    {
+      "name": "Procedure",
+      "value": "IV Cannulisation done in left hand 20g",
+      "quote": "-> IV Cannulisation done in left hand 20g"
+    },
+    {
+      "name": "Investigations",
+      "value": "CBL, creat, SE, ABG, urine, ECG",
+      "quote": "CBL, creat, SE, ABG, urine [illegible]\nECG"
+    },
+    {
+      "name": "Report status",
+      "value": "Report sent & [illegible], Report Received",
+      "quote": "Report sent & [illegible]\nReport Received"
+    }
+  ],
+  "notes": "Some text is illegible, particularly in the investigations section.",
+  "page_no": 3,
+  "cache_key": "extract_v1_32830824e7b6a574"
+}

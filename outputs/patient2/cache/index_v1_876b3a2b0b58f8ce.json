@@ -1,0 +1,5 @@
+{
+  "doc_type": "medication_record",
+  "summary": "Medication chart listing insulin, dolo, and another drug with dosages and timings.",
+  "legibility": "medium"
+}

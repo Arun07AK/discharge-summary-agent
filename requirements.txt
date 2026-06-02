@@ -1,0 +1,13 @@
+# Discharge Summary Agent — runtime dependencies
+# Python 3.10+ (developed on 3.13)
+
+openai>=1.40,<3          # GPT-4o vision + chat (responses via chat.completions)
+Pillow>=10.0             # render-size handling / image sanity checks
+rapidfuzz>=3.0           # fuzzy verbatim-quote verification (falls back to difflib if absent)
+matplotlib>=3.7          # Part 2 improvement curve
+numpy>=1.24              # Part 2 metric aggregation
+
+# System dependency (NOT pip-installable):
+#   poppler-utils  ->  provides `pdftoppm` and `pdfinfo`
+#   macOS:  brew install poppler
+#   Debian: apt-get install poppler-utils

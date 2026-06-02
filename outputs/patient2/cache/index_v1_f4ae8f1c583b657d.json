@@ -1,0 +1,5 @@
+{
+  "doc_type": "nursing_note",
+  "summary": "ICU chart with vital signs, medication, and patient care notes.",
+  "legibility": "medium"
+}

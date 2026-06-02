@@ -1,0 +1,64 @@
+{
+  "ocr_text": "CONSULTATION SHEET\n\nKnown Drug Allergies\n\nNot Known\n\nDate :\n9/10/26\n6:00 pm\n\nC/SIB Dr.\n\nCase details reviewed\n\nGC: Status Quo\n\n? pyelonephritis ..\n\nBP: 96/60 mmHg\n\nHR: 116 bpm\n\nSpO2: 99-100% O2\n\nCVS: 100% sounds\n\nCNS: S1S2 [illegible]\n\nRS: B/L NVBS [illegible]\n\nP/A: soft, Distended tender\n\nA/\n\n- CT KUB\n\n- urology opinion\n\n- CBL, Sr creat TIM\n\n- Rx as per chart",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Date",
+      "value": "9/10/26",
+      "quote": "Date :\n9/10/26"
+    },
+    {
+      "name": "Time",
+      "value": "6:00 pm",
+      "quote": "6:00 pm"
+    },
+    {
+      "name": "Known Drug Allergies",
+      "value": "Not Known",
+      "quote": "Known Drug Allergies\n\nNot Known"
+    },
+    {
+      "name": "Blood Pressure",
+      "value": "96/60 mmHg",
+      "quote": "BP: 96/60 mmHg"
+    },
+    {
+      "name": "Heart Rate",
+      "value": "116 bpm",
+      "quote": "HR: 116 bpm"
+    },
+    {
+      "name": "SpO2",
+      "value": "99-100% O2",
+      "quote": "SpO2: 99-100% O2"
+    },
+    {
+      "name": "CVS",
+      "value": "100% sounds",
+      "quote": "CVS: 100% sounds"
+    },
+    {
+      "name": "CNS",
+      "value": "S1S2 [illegible]",
+      "quote": "CNS: S1S2 [illegible]"
+    },
+    {
+      "name": "RS",
+      "value": "B/L NVBS [illegible]",
+      "quote": "RS: B/L NVBS [illegible]"
+    },
+    {
+      "name": "P/A",
+      "value": "soft, Distended tender",
+      "quote": "P/A: soft, Distended tender"
+    },
+    {
+      "name": "Assessment",
+      "value": "CT KUB, urology opinion, CBL, Sr creat TIM, Rx as per chart",
+      "quote": "A/\n\n- CT KUB\n\n- urology opinion\n\n- CBL, Sr creat TIM\n\n- Rx as per chart"
+    }
+  ],
+  "notes": "Some text is illegible, marked as [illegible].",
+  "page_no": 51,
+  "cache_key": "extract_v1_909082daf7f3b9fb"
+}

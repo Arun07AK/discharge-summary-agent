@@ -1,0 +1,64 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies\n\nnot known\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n\n28/2/23 patient received to SDW\nup to 1st floor (Lho\npatient said sound dos\npatient oriented &\nconscious\n\nno c/o nausea & ep board\npresents PC patient\n\n5:30PM Dr.\n\nRx received down Advised\nC/T PRBS 8th hourly\nPLC Remove Thy\nCBC ser. Creat Thy\n\n6PM patient cheery heard\nows given to night\nduty staff\n\n8PM patient cheery heard\nows taken from evening\nduty staff\n\npatient conscious &\noriented\n\npatient no c/o nausea & ep\nboard patient\n\n9PM patient vitals checked\n& recorded to moni\n- having cheery\n\nNB: All injections to be initiated by persons administering and witnessing\n\n* Date Of Admission\n** Known Drug Allergies\n\nNO HURT HURTS HURTS HURTS HURTS\nLITTLE BIT LITTLE MORE EVEN MORE WHOLE LOT WORST\n\n10\n\nNO HURT\n\nHURTS\nLITTLE BIT\n\nHURTS\nLITTLE MORE\n\nHURTS\nEVEN MORE\n\nHURTS\nWHOLE LOT\n\nHURTS\nWORST\n\n10",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "not known",
+      "quote": "not known"
+    },
+    {
+      "name": "Date & Time",
+      "value": "28/2/23",
+      "quote": "28/2/23"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "patient received to SDW up to 1st floor (Lho patient said sound dos patient oriented & conscious no c/o nausea & ep board presents PC patient",
+      "quote": "patient received to SDW up to 1st floor (Lho patient said sound dos patient oriented & conscious no c/o nausea & ep board presents PC patient"
+    },
+    {
+      "name": "Time",
+      "value": "5:30PM",
+      "quote": "5:30PM"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "Dr. Rx received down Advised C/T PRBS 8th hourly PLC Remove Thy CBC ser. Creat Thy",
+      "quote": "Dr. Rx received down Advised C/T PRBS 8th hourly PLC Remove Thy CBC ser. Creat Thy"
+    },
+    {
+      "name": "Time",
+      "value": "6PM",
+      "quote": "6PM"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "patient cheery heard ows given to night duty staff",
+      "quote": "patient cheery heard ows given to night duty staff"
+    },
+    {
+      "name": "Time",
+      "value": "8PM",
+      "quote": "8PM"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "patient cheery heard ows taken from evening duty staff patient conscious & oriented patient no c/o nausea & ep board patient",
+      "quote": "patient cheery heard ows taken from evening duty staff patient conscious & oriented patient no c/o nausea & ep board patient"
+    },
+    {
+      "name": "Time",
+      "value": "9PM",
+      "quote": "9PM"
+    },
+    {
+      "name": "Observation / Nsg Action / Response / Plan",
+      "value": "patient vitals checked & recorded to moni - having cheery",
+      "quote": "patient vitals checked & recorded to moni - having cheery"
+    }
+  ],
+  "notes": "",
+  "page_no": 18,
+  "cache_key": "extract_v1_3bf4dc04562bc554"
+}

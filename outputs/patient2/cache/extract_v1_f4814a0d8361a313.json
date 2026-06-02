@@ -1,0 +1,49 @@
+{
+  "ocr_text": "ER OBSERVATION CHART(2)\n\nIV Infusion    Doctor Sign    Amt    Rate    Verified by    Administered by    Start Time    End Time\nInf NS    [illegible]    1    2 Bolus    [illegible]    [illegible]    6:14 PM    9:00 PM\n\nMedication Administration\nName of drug/ strength    Dosage & Route    Sign of Doctor    Time    Verified by    Administered by    Time\nINJ PAN    40 mg IV    [illegible]    6:14 PM    [illegible]    [illegible]    6:14 PM\nINJ EMSET    4 mg IV    [illegible]    6:14 PM    [illegible]    [illegible]    6:14 PM\n\n\u2611 Patient advised admission to ward/ICU    SDICU\n\u2610 Patient advised discharge / referred to outside hospital\n\u2610 Refusal of Treatment",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "IV Infusion",
+      "value": "NS",
+      "quote": "Inf NS"
+    },
+    {
+      "name": "Amt",
+      "value": "1",
+      "quote": "1"
+    },
+    {
+      "name": "Rate",
+      "value": "2 Bolus",
+      "quote": "2 Bolus"
+    },
+    {
+      "name": "Start Time",
+      "value": "6:14 PM",
+      "quote": "6:14 PM"
+    },
+    {
+      "name": "End Time",
+      "value": "9:00 PM",
+      "quote": "9:00 PM"
+    },
+    {
+      "name": "Medication 1",
+      "value": "INJ PAN 40 mg IV",
+      "quote": "INJ PAN    40 mg IV"
+    },
+    {
+      "name": "Medication 2",
+      "value": "INJ EMSET 4 mg IV",
+      "quote": "INJ EMSET    4 mg IV"
+    },
+    {
+      "name": "Admission Advice",
+      "value": "SDICU",
+      "quote": "SDICU"
+    }
+  ],
+  "notes": "Some fields are illegible, such as doctor signatures and verification details.",
+  "page_no": 4,
+  "cache_key": "extract_v1_f4814a0d8361a313"
+}

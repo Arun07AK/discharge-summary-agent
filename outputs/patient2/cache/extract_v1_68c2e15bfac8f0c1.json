@@ -1,0 +1,59 @@
+{
+  "ocr_text": "IV antibiotics, IV PPI's, IV antiemetics and other supportive measures. USG abdomen and pelvis done showed Grade-I fatty liver changes and mildly edematous part of ascending colon upto the hepatic flexure- could represent colitis. Repeat Serum Creatinine(1.17mg/dl) done was normal. TSH and Free T4 done were normal. Stool routine done showed 2-3/hpf of red blood cells, plenty/hpf of pus cells. Patient was adviced to stay back for further management but attenders not willing to the same, hence being discharged at request with following advice.\n\nCONDITION AT DISCHARGE:\nHemodynamically stable\n\nADVICE ON DISCHARGE:\n\nNo.  Medication Name       Dosage   Frequency   Duration\n1    TAB. RACIPER          40MG     1-0-0       7 DAYS\n                                              (BEFORE FOOD)\n2    TAB. EMESET           4MG      1-1-1       3 DAYS\n3    TAB. OFLOX TZ                  1-0-1       5 DAYS\n4    TAB M STRONG                   1-0-0       15 DAYS\n5    TAB. ZEDOTT                    1-1-1       3 DAYS\n6    TAB. ENTR(                     1-0-1       3 DAYS\n7    TAB. MEFTAL SPAS     1 TAB    SOS         4 TABLETS\n8    TAB. LOPIRAMIDE      2MG      1-0-1       5 DAYS\n\nFOLLOW-UP INSTRUCTIONS:\nUrine culture and sensitivity sent- report awaited.\nReview immediately in case of fever, loose stools, vomiting, fatigue.\nReview on 09.03.2026. CBC\n",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Condition at Discharge",
+      "value": "Hemodynamically stable",
+      "quote": "CONDITION AT DISCHARGE:\nHemodynamically stable"
+    },
+    {
+      "name": "Medication 1",
+      "value": "TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD)",
+      "quote": "1    TAB. RACIPER          40MG     1-0-0       7 DAYS\n                                              (BEFORE FOOD)"
+    },
+    {
+      "name": "Medication 2",
+      "value": "TAB. EMESET 4MG 1-1-1 3 DAYS",
+      "quote": "2    TAB. EMESET           4MG      1-1-1       3 DAYS"
+    },
+    {
+      "name": "Medication 3",
+      "value": "TAB. OFLOX TZ 1-0-1 5 DAYS",
+      "quote": "3    TAB. OFLOX TZ                  1-0-1       5 DAYS"
+    },
+    {
+      "name": "Medication 4",
+      "value": "TAB M STRONG 1-0-0 15 DAYS",
+      "quote": "4    TAB M STRONG                   1-0-0       15 DAYS"
+    },
+    {
+      "name": "Medication 5",
+      "value": "TAB. ZEDOTT 1-1-1 3 DAYS",
+      "quote": "5    TAB. ZEDOTT                    1-1-1       3 DAYS"
+    },
+    {
+      "name": "Medication 6",
+      "value": "TAB. ENTR( 1-0-1 3 DAYS",
+      "quote": "6    TAB. ENTR(                     1-0-1       3 DAYS"
+    },
+    {
+      "name": "Medication 7",
+      "value": "TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS",
+      "quote": "7    TAB. MEFTAL SPAS     1 TAB    SOS         4 TABLETS"
+    },
+    {
+      "name": "Medication 8",
+      "value": "TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS",
+      "quote": "8    TAB. LOPIRAMIDE      2MG      1-0-1       5 DAYS"
+    },
+    {
+      "name": "Follow-up Instructions",
+      "value": "Urine culture and sensitivity sent- report awaited. Review immediately in case of fever, loose stools, vomiting, fatigue. Review on 09.03.2026. CBC",
+      "quote": "FOLLOW-UP INSTRUCTIONS:\nUrine culture and sensitivity sent- report awaited.\nReview immediately in case of fever, loose stools, vomiting, fatigue.\nReview on 09.03.2026. CBC"
+    }
+  ],
+  "notes": "Urine culture and sensitivity report is awaited.",
+  "page_no": 2,
+  "cache_key": "extract_v1_68c2e15bfac8f0c1"
+}

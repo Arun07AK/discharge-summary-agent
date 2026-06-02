@@ -1,0 +1,109 @@
+{
+  "ocr_text": "DRUG CHART (1)\nDRUGS IN ONLY CAPITAL LETTERS & SIGNED BY DOCTOR\n\nAllergies (if any) Not Known\nDiagnosis : T2DM, AFI\nWeight : 71 Kg\n\nRegular Prescription\nDrug INJ MEROMAC\nDose 1gm.\nRoute IV\nFreq 1-1\nDate 28/2/26\nDoctor's signature 10PM.\n\nDrug INJ PAN\nDose 40mg\nRoute IV\nFreq 1-0-0\nDate 28/2/26\nDoctor's signature\n\nDrug INJ EMESET\nDose 4mg\nRoute IV\nFreq 1-1-1\nDate 28/2/26\nDoctor's signature 10PM.\n\nD1 D2 D3 D4 D5 D6 D7\n28/2/26 1/3/26 2/3/26\n9PM 6AM 6AM\n\n28/2/26 1/3/26 2/3/26\n6PM 6AM 6AM\n\n28/2/26 1/3/26 2/3/26\n2PM 6AM 6AM\n\n10PM 2PM 2PM\n\n10PM",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Allergies",
+      "value": "Not Known",
+      "quote": "Allergies (if any) Not Known"
+    },
+    {
+      "name": "Diagnosis",
+      "value": "T2DM, AFI",
+      "quote": "Diagnosis : T2DM, AFI"
+    },
+    {
+      "name": "Weight",
+      "value": "71 Kg",
+      "quote": "Weight : 71 Kg"
+    },
+    {
+      "name": "Drug 1",
+      "value": "INJ MEROMAC",
+      "quote": "Drug INJ MEROMAC"
+    },
+    {
+      "name": "Dose 1",
+      "value": "1gm.",
+      "quote": "Dose 1gm."
+    },
+    {
+      "name": "Route 1",
+      "value": "IV",
+      "quote": "Route IV"
+    },
+    {
+      "name": "Frequency 1",
+      "value": "1-1",
+      "quote": "Freq 1-1"
+    },
+    {
+      "name": "Date 1",
+      "value": "28/2/26",
+      "quote": "Date 28/2/26"
+    },
+    {
+      "name": "Doctor's signature 1",
+      "value": "10PM.",
+      "quote": "Doctor's signature 10PM."
+    },
+    {
+      "name": "Drug 2",
+      "value": "INJ PAN",
+      "quote": "Drug INJ PAN"
+    },
+    {
+      "name": "Dose 2",
+      "value": "40mg",
+      "quote": "Dose 40mg"
+    },
+    {
+      "name": "Route 2",
+      "value": "IV",
+      "quote": "Route IV"
+    },
+    {
+      "name": "Frequency 2",
+      "value": "1-0-0",
+      "quote": "Freq 1-0-0"
+    },
+    {
+      "name": "Date 2",
+      "value": "28/2/26",
+      "quote": "Date 28/2/26"
+    },
+    {
+      "name": "Drug 3",
+      "value": "INJ EMESET",
+      "quote": "Drug INJ EMESET"
+    },
+    {
+      "name": "Dose 3",
+      "value": "4mg",
+      "quote": "Dose 4mg"
+    },
+    {
+      "name": "Route 3",
+      "value": "IV",
+      "quote": "Route IV"
+    },
+    {
+      "name": "Frequency 3",
+      "value": "1-1-1",
+      "quote": "Freq 1-1-1"
+    },
+    {
+      "name": "Date 3",
+      "value": "28/2/26",
+      "quote": "Date 28/2/26"
+    },
+    {
+      "name": "Doctor's signature 3",
+      "value": "10PM.",
+      "quote": "Doctor's signature 10PM."
+    }
+  ],
+  "notes": "",
+  "page_no": 42,
+  "cache_key": "extract_v1_0d35fe265df1634e"
+}

@@ -1,0 +1,84 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies - not known -\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n06/02/26\n\n\u2192 patient received to casualty.\n\u2192 patient complaints to\nfever and general weakness.\n\u2192 patient conscious and\noriented.\n\u2192 patient checked the vital\nsign and recorded in\nER chart.\n\u2192 patient seen by Dr.\n\u2192 patient IV cannulation\ndone 90 @ 24 hour.\n\u2192 patient IV medication\ngiven.\n\u2192 patient blood investigations\nsend to lab collect all\nreports.\n\u2192 patient ECG done.\n\u2192 patient provided to bed\nposition.\n\u2192 patient case and blood\nreports inform to Dr. Shunya\nSampal.\n\u2192 patient Admission to HDU.\n\u2192 patient hand out to 3rd floor\nHDU evening staff.\n\nNB: All injections to be initiated by persons administering and witnessing\n* Date Of Admission 06/02/26\n** Known Drug Allergies not known",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "not known",
+      "quote": "- not known -"
+    },
+    {
+      "name": "Date & Time",
+      "value": "06/02/26",
+      "quote": "06/02/26"
+    },
+    {
+      "name": "Patient Received",
+      "value": "casualty",
+      "quote": "\u2192 patient received to casualty."
+    },
+    {
+      "name": "Patient Complaints",
+      "value": "fever and general weakness",
+      "quote": "\u2192 patient complaints to\nfever and general weakness."
+    },
+    {
+      "name": "Patient Consciousness",
+      "value": "conscious and oriented",
+      "quote": "\u2192 patient conscious and\noriented."
+    },
+    {
+      "name": "Vital Signs",
+      "value": "checked and recorded in ER chart",
+      "quote": "\u2192 patient checked the vital\nsign and recorded in\nER chart."
+    },
+    {
+      "name": "Patient Seen By",
+      "value": "Dr.",
+      "quote": "\u2192 patient seen by Dr."
+    },
+    {
+      "name": "IV Cannulation",
+      "value": "done 90 @ 24 hour",
+      "quote": "\u2192 patient IV cannulation\ndone 90 @ 24 hour."
+    },
+    {
+      "name": "IV Medication",
+      "value": "given",
+      "quote": "\u2192 patient IV medication\ngiven."
+    },
+    {
+      "name": "Blood Investigations",
+      "value": "send to lab collect all reports",
+      "quote": "\u2192 patient blood investigations\nsend to lab collect all\nreports."
+    },
+    {
+      "name": "ECG",
+      "value": "done",
+      "quote": "\u2192 patient ECG done."
+    },
+    {
+      "name": "Bed Position",
+      "value": "provided",
+      "quote": "\u2192 patient provided to bed\nposition."
+    },
+    {
+      "name": "Case and Blood Reports",
+      "value": "inform to Dr. Shunya Sampal",
+      "quote": "\u2192 patient case and blood\nreports inform to Dr. Shunya\nSampal."
+    },
+    {
+      "name": "Admission",
+      "value": "HDU",
+      "quote": "\u2192 patient Admission to HDU."
+    },
+    {
+      "name": "Hand Out",
+      "value": "3rd floor HDU evening staff",
+      "quote": "\u2192 patient hand out to 3rd floor\nHDU evening staff."
+    }
+  ],
+  "notes": "",
+  "page_no": 17,
+  "cache_key": "extract_v1_31128b74e6dd57a0"
+}

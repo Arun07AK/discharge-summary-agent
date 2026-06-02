@@ -1,0 +1,5 @@
+{
+  "doc_type": "medication_record",
+  "summary": "ER observation chart with IV infusion and medication administration details.",
+  "legibility": "high"
+}

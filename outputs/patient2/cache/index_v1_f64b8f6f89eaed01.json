@@ -1,0 +1,5 @@
+{
+  "doc_type": "medication_record",
+  "summary": "The drug chart includes prescriptions for insulin and other medications with specific dosages and administration routes.",
+  "legibility": "medium"
+}

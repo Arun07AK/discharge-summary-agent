@@ -1,0 +1,233 @@
+# Discharge Summary Agent
+
+An **agentic AI** that reads a patient's messy, image-only source-note PDFs and produces a
+**structured, clinically-safe discharge-summary _draft_ for clinician review** — never an
+auto-finalized document. Built from scratch (no agent framework) for the Dscribe / Unriddle
+take-home.
+
+> The single most important property: **the no-fabrication guarantee is a verifiable code
+> invariant, not a prompt wish.** Every value the agent emits is checked, deterministically,
+> against the verbatim text of the page it cites. Anything it cannot substantiate is dropped
+> and flagged.
+
+---
+
+## Quick start
+
+```bash
+# 1. System dependency (PDF rendering)
+brew install poppler            # macOS  (Debian: apt-get install poppler-utils)
+
+# 2. Python deps
+pip install -r requirements.txt
+
+# 3. API key (never commit it)
+cp .env.example .env            # then edit, OR:
+export OPENAI_API_KEY=sk-...
+
+# 4. Cheap pass first — render + triage every page, print the page index
+python -m src.cli index --input "../Task Assets/patient 2 (1).pdf" --patient patient2
+
+# 5. Full agent run -> draft.json, draft.md, trace.jsonl in outputs/patient2/
+python -m src.cli run   --input "../Task Assets/patient 2 (1).pdf" --patient patient2
+
+# Robustness demo: inject tool failures and watch the agent retry / fall back / flag
+python -m src.cli run   --input "../Task Assets/patient 2 (1).pdf" --patient patient2 --chaos 0.3
+
+# Part 2: learning-from-edits before/after curve (no API key needed)
+python -m learning.eval_harness        # writes outputs/part2/curve.png + scores.jsonl
+
+# Tests (no API key needed)
+pytest tests/ -q
+```
+
+The OCR cache (`outputs/<patient>/cache/`) is hash-keyed and shipped, so re-runs and the demo
+are fast, cheap, and deterministic without re-hitting GPT-4o vision.
+
+---
+
+## Part 1 — Agent design
+
+### The loop (`src/agent.py`)
+A genuine `plan → act → observe → re-plan` loop. **There is no fixed pipeline.** Each step the
+*policy* (GPT-4o, `src/policy.py`) is handed the full `AgentState` and a tool menu and chooses
+**exactly one** action. The only hardcoded control flow is the scaffold itself: the step budget,
+stall detection, and the verification gate. Every clinical decision — which page to read, when to
+reconcile meds, when to flag — is the model's, driven by the **open-questions it generates**, not
+by `if doc_type == ...` branches.
+
+Actions: `extract_page`, `update_section`, `reconcile_meds`, `drug_interaction_lookup`,
+`ask_open_question`, `flag_for_review`, `emit_draft`. Each action carries an `expected_signal`
+(what the agent expects to learn *before* seeing the result), which makes the trace genuinely
+readable and exposes dead reasoning.
+
+Ingestion (`src/ingestion.py`) deliberately builds only a **cheap page index** up front
+(doc-type guess + one-line summary + legibility). The agent decides which of the 71 pages are
+worth a deep, structured extraction — this is what keeps it an agent rather than a batch job.
+
+### How the no-fabrication guardrail is *enforced* (`src/provenance.py`)
+Every fact is a typed `Field { value, status ∈ {sourced, pending, missing, conflict}, citations:[{page_no, quote}], conflict_set, reason }`.
+Before any draft is emitted, a deterministic pass (no LLM involved) runs over the fields:
+
+1. **Verbatim-quote verification.** A `sourced` value must carry ≥1 citation whose `quote`
+   fuzzily appears in the cited page's cached OCR text (`rapidfuzz.partial_ratio ≥ 80`, or a
+   stdlib `difflib` fallback — there is no hard dependency). If no cited page supports it, the
+   value is **deleted** (status → `missing`, reason `unverifiable_claim`) and flagged. A
+   citation that merely *exists* is not enough; the quote must actually be on the page. This is
+   the line that turns "don't hallucinate" into a checkable property.
+2. **Legibility downgrade.** Handwritten pages self-report `legibility: low`. A value supported
+   only by a low-legibility span is kept but softened to `pending` (`low_confidence_source`) —
+   readable enough to note, never confident enough to assert.
+3. **Pending / missing honesty.** Awaited labs and absent notes are rendered explicitly as
+   pending/missing with a flag, never back-filled with a plausible value.
+
+The agent's `emit_draft` is **gated**: if verification fails, the failure is injected back as an
+observation and the loop re-plans. Even at the hard step cap, the finalizer strips anything
+unverifiable, so a failed verification can never leak a confident clinical claim.
+
+### Medication reconciliation (`reconcile_meds` + policy)
+Admission vs discharge med lists are diffed (`added` / `stopped` / `continued`, normalized across
+brand→generic and dosage-form prefixes). For any change, the agent is instructed to **first
+search** the progress/course notes for a documented reason (`ask_open_question` → re-read); only
+if none is found does it `flag_for_review` with reason `med_no_documented_reason`. "No reason"
+is a *searched conclusion*, not the absence of a look.
+
+### Conflicts (`provenance.build_conflict_field`)
+When two pages give materially different values for the same field (exact-normalized-equal →
+merge; numeric within 2% tolerance → merge; else → conflict), the field becomes `status:
+conflict`, both values are kept in `conflict_set` with their page quotes, and it's flagged. **The
+agent never picks one.**
+
+### Failure handling (`src/tools.py`, Hard req #8)
+Every tool returns a `ToolResult { ok, data, error_kind, partial, attempts }` and never raises
+uncaught. The wrapper retries, times out, and — critically — keeps **failed distinct from
+empty**: an `ok` result with `[]` is a fact ("no known interactions"); a failed call is an open
+question that is reported, never rendered as a clean field. `tests/test_tool_failure.py` forces
+every tool to fail and asserts no section flips to a confident value. The `--chaos` flag injects
+faults live for the demo.
+
+A `reconcile_meds` **gate** also blocks `emit_draft` until admission/discharge meds have been
+reconciled; if the agent tries to finish without it, the loop performs the reconciliation as a
+backstop and flags unexplained changes (the system enforces the safety *step*; it never invents
+clinical content).
+
+### Control & observability (Hard reqs #9, #10)
+Hard `MAX_STEPS` cap **plus** stall detection (a hash of the progress-bearing state; N no-delta
+steps → graceful early finalize with a `stalled` flag). The JSONL trace (`src/trace.py`) records
+`reasoning → action → inputs → expected_signal → result → next_decision` per step, plus gate
+events (`verified`, `verification_failed`, `stalled`, `step_cap`, `forced_reconciliation`).
+
+### Result on the provided patient (patient 2, 71-page scanned record)
+A clean run produced a verified draft in 21 steps: **9 sourced / 1 pending / 2 missing / 1 flag.**
+Every sourced field carries a verbatim citation that passed the quote-verification pass. The
+`pending_results` field correctly shows the awaited urine culture; `admission_date` and
+`discharge_date` are honestly marked **missing** (the agent did not fabricate a date). The
+medication-reconciliation gate fired at emit time, surfacing a top-of-draft flag:
+*"Medication changes between admission and discharge … with no documented reason found … reconcile
+before finalizing."* See `outputs/patient2/draft.md` and `outputs/patient2/trace.jsonl`.
+
+> **Note on the data:** the 71 pages span what appear to be multiple admissions / problem lists
+> (acute gastroenteritis + UTI on the typed discharge pages; DKA and uncontrolled T2DM /
+> pyelonephritis in later admission and consultation notes). This is exactly the kind of
+> cross-note disagreement the conflict machinery (`provenance.build_conflict_field`, unit-tested)
+> is built for; surfacing every such conflict from low-legibility handwriting is the main
+> "with more time" item below.
+
+---
+
+## Part 2 — Learning from doctor edits
+
+**Mechanism: in-context learning from structured corrections (correction-memory injection).**
+Justification: with O(10) examples there is no statistical power for DPO / a learned reward model
+/ a contextual bandit — they would fit noise. Retrieval-augmented correction memory learns from a
+handful of examples, and (decisively for a clinical setting) it is **auditable**: every stored
+item is a short, human-readable, *fact-free* formatting rule, so we can guarantee it nudges
+wording and never medicine.
+
+- **Simulated reviewer** (`learning/simulated_reviewer.py`): a deterministic, hidden, rule-based
+  stand-in "doctor" producing `(draft, edited)` pairs. **Hard constraint: it only reformats /
+  rephrases / reorders / standardizes — it never adds, removes, or alters a clinical fact.** This
+  is the bridge that keeps Part 2 from teaching the agent to fabricate.
+- **Reward** (`learning/reward.py`): three metrics reported *together* so the loop can't be gamed
+  — `section_match_rate` ↑, `mean_edit_distance` ↓, and the anti-gaming counter-metric
+  `fact_retention` (a vaguer/shorter draft would lower edit distance but *drop facts*, which this
+  catches), plus a `fabrication_failures` safety invariant.
+- **Memory** (`learning/memory.py`): distills fact-free hints from edit deltas and injects the
+  most frequent into future prompts.
+- **Held-out eval** (`learning/eval_harness.py`): trains memory on a train split and reports every
+  number on a never-trained-on test split.
+
+### Result (held-out test set)
+
+| | Section match rate ↑ | Mean edit distance ↓ | Fact retention | Fabrication failures |
+|---|---|---|---|---|
+| **Before (cold start)** | 0.07 | 0.60 | 8 | 0 |
+| **After (3 examples)** | **1.00** | **0.00** | **8** | **0** |
+
+![improvement curve](outputs/part2/curve.png)
+
+Edit burden collapses as corrections accumulate while **fact retention stays flat and fabrication
+failures stay at zero** — the gain is real, not the agent getting vaguer. The loop independently
+re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
+
+### Limitations (honest)
+- **Cold start:** memory is empty on the first patient → no benefit until edits accumulate.
+- **Convergence is fast and the curve is illustrative, not statistically significant** — N=1
+  real patient, a small synthetic population manufactured to exercise the loop. The 4th hidden
+  rule (whitespace normalization) is below our delta-detector, so it is never learned — a real
+  example of incomplete signal recovery.
+- **Metric gaming** is the central risk the brief warns about; we defend against it with the
+  `fact_retention` counter-metric and by *constructing the agent's drafting so facts are
+  invariant to formatting hints* — but in a full LLM-drafting loop this must be enforced by the
+  Part-1 verifier on every learned draft, which is exactly why the safety core runs unchanged
+  inside the learning loop.
+- **Memory poisoning:** an irrelevant retrieved hint could hurt; mitigated here by frequency
+  ranking, but a relevance/recency model would be better at scale.
+
+---
+
+## What I'd do with more time
+- Run the live agent over multiple patients and report cross-patient trace variation (proves
+  emergence with N>1 instead of the single contrived chaos case).
+- Replace the regex hint-distiller with an LLM-based but **schema-constrained** corrector that
+  still cannot emit clinical tokens, and add best-of-N draft selection ranked by the reward fn.
+- A relevance-weighted correction memory (embeddings) instead of frequency counts.
+- Tighter numeric/date conflict typing (units-aware) and an explicit lab-trend extractor.
+
+## Repo layout
+```
+src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
+            verification, summary, trace, cli, llm
+learning/   simulated_reviewer, reward, memory, eval_harness
+tests/      provenance · tool_failure · loop_cap · part2   (25 tests, no API key needed)
+outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
+```
+
+## Robustness demo (recorded in `outputs/patient2_chaos/`)
+Running with `--chaos 0.6` (60% of tool attempts fault-injected) on the same patient: the agent
+**recovered from 4 transient failures via retry** ("extract_page(p1) succeeded after 3 attempts")
+and **handled 3 hard failures** (all retries exhausted) by reading other pages instead — yet still
+produced the *same* verified draft (9 sourced / 1 pending / 2 missing). No section ever flipped to
+a fabricated value because of a failed call. See `trace.jsonl` events `tool_recovered` and the
+`"ok": false` results the agent routed around.
+
+## 3–5 minute video demo — suggested script
+1. **(0:00) The data.** Show `patient 2 (1).pdf` — 71 scanned pages mixing typed, handwritten, and
+   imaging. Run `python -m src.cli index …` → the page-index table. "No text layer; GPT-4o vision
+   reads every page, cached."
+2. **(0:45) Clean run.** `python -m src.cli run … --patient patient2`. Watch the live trace:
+   extract → record → reconcile. Open `draft.md`: point at the **top-of-draft med-change flag**
+   and at `admission_date`/`discharge_date` marked **missing** — "it refused to guess a date."
+3. **(2:00) The guardrail.** Open `provenance.py` `quote_supported`; show `test_provenance.py`'s
+   `test_fabricated_field_is_downgraded_to_missing` passing — "no-fabrication is a code invariant."
+4. **(2:45) Failure recovery.** Show `outputs/patient2_chaos/trace.jsonl`: `tool_recovered` after
+   3 attempts, and a hard failure the agent routed around — same safe draft.
+5. **(3:30) Part 2.** `python -m learning.eval_harness`; show `curve.png`: edit burden 0.60 → 0.00
+   while **fact-retention stays flat at 8** — "the gain is real, not the agent getting vaguer."
+
+## Notes
+- Any LLM provider works; this uses OpenAI GPT-4o (vision for the scanned/handwritten pages).
+- The API key is read only at the moment of a live call (`config.require_api_key`) — tests and
+  cached runs need no key. The key and full page images are never logged.
+- A clear from-scratch loop was chosen over LangGraph/CrewAI so every decision the agent makes is
+  inspectable and justifiable.

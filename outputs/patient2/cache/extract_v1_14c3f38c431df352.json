@@ -1,0 +1,64 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies - NOT KNOWN -\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n\n12/12/26\n10PM-> patient oral medication\nno medication\ngiven as per drug\nchart\n\n11PM-> patient temp 100\u00b0F to\ninform Mr. Rakesh\nsit to advice\n13/12/26 1AM-> no - sumo 1gm stat\n\n1:30AM-> patient see sound\nno any fresh\ncomplain\n\n7AM-> patient see sound\npatient sleep\nwell\n\n5AM-> patient side bed\nmeeting done\n\n6AM-> patient no medication\ngiven as per drug\nchart\n\n7AM-> patient CBC, s/o ear\nsend to lab report\ndue\n\n7:45AM-> patient PIC removed\n8AM-> patient charge hand\nnot given to morning due\n\nNB : All injections to be initiated by person administering and witnessing\n* Date Of Admission\n** Known Drug Allergies",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "NOT KNOWN",
+      "quote": "Known Drug Allergies - NOT KNOWN -"
+    },
+    {
+      "name": "Date & Time 10PM",
+      "value": "patient oral medication no medication given as per drug chart",
+      "quote": "10PM-> patient oral medication no medication given as per drug chart"
+    },
+    {
+      "name": "Date & Time 11PM",
+      "value": "patient temp 100\u00b0F to inform Mr. Rakesh sit to advice",
+      "quote": "11PM-> patient temp 100\u00b0F to inform Mr. Rakesh sit to advice"
+    },
+    {
+      "name": "Date & Time 1AM",
+      "value": "no - sumo 1gm stat",
+      "quote": "1AM-> no - sumo 1gm stat"
+    },
+    {
+      "name": "Date & Time 1:30AM",
+      "value": "patient see sound no any fresh complain",
+      "quote": "1:30AM-> patient see sound no any fresh complain"
+    },
+    {
+      "name": "Date & Time 7AM",
+      "value": "patient see sound patient sleep well",
+      "quote": "7AM-> patient see sound patient sleep well"
+    },
+    {
+      "name": "Date & Time 5AM",
+      "value": "patient side bed meeting done",
+      "quote": "5AM-> patient side bed meeting done"
+    },
+    {
+      "name": "Date & Time 6AM",
+      "value": "patient no medication given as per drug chart",
+      "quote": "6AM-> patient no medication given as per drug chart"
+    },
+    {
+      "name": "Date & Time 7AM",
+      "value": "patient CBC, s/o ear send to lab report due",
+      "quote": "7AM-> patient CBC, s/o ear send to lab report due"
+    },
+    {
+      "name": "Date & Time 7:45AM",
+      "value": "patient PIC removed",
+      "quote": "7:45AM-> patient PIC removed"
+    },
+    {
+      "name": "Date & Time 8AM",
+      "value": "patient charge hand not given to morning due",
+      "quote": "8AM-> patient charge hand not given to morning due"
+    }
+  ],
+  "notes": "",
+  "page_no": 19,
+  "cache_key": "extract_v1_14c3f38c431df352"
+}

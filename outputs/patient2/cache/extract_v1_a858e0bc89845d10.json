@@ -1,0 +1,89 @@
+{
+  "ocr_text": "DISCHARGE CHECK LIST\n\nSL NO DETAILS REMARKS\n\n1 PATIENT DETAILS\n FULL NAME\n AGE/GENDER\n IP NO\n DATE OF ADMISSION\n DATE OF DISCHARGE\n\n2 DISCHARGE SUMMARY Given \u2713\n\n3 DISCHARGE MEDICATION Advised by H \u2713\n\n4 BLOOD REPORTS Given \u2713\n\n5 RADIOLOGY REPORTS-CT/X-RAY Given \u2713\n\n6 USG REPORTS Given \u2713\n\n7 MRI REPORTS N/A\n\n8 ECG Given \u2713\n\n9 ECHO Given \u2713\n\n10 PATIENT IP BANDS Removed \u2713\n\n11 IV CANNULA not removed to be discharge\n\n12 CVP N/A\n\n13 OXYGEN N/A\n\n14 OTHER REPORTS OR FORMS Given \u2713\n\n15 OPD FILE AND OLD REPORTS Given \u2713\n\n16 BILLING CLEARANCE clear \u2713\n\n17 ICU Chart Attached\n\nDISCHARGE STAFFS NAME:\nCROSS CHECKED INCHARGE\nRECIVED PATIENT OR ATTENE",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Discharge Summary",
+      "value": "Given",
+      "quote": "DISCHARGE SUMMARY Given \u2713"
+    },
+    {
+      "name": "Discharge Medication",
+      "value": "Advised by H",
+      "quote": "DISCHARGE MEDICATION Advised by H \u2713"
+    },
+    {
+      "name": "Blood Reports",
+      "value": "Given",
+      "quote": "BLOOD REPORTS Given \u2713"
+    },
+    {
+      "name": "Radiology Reports",
+      "value": "Given",
+      "quote": "RADIOLOGY REPORTS-CT/X-RAY Given \u2713"
+    },
+    {
+      "name": "USG Reports",
+      "value": "Given",
+      "quote": "USG REPORTS Given \u2713"
+    },
+    {
+      "name": "MRI Reports",
+      "value": "N/A",
+      "quote": "MRI REPORTS N/A"
+    },
+    {
+      "name": "ECG",
+      "value": "Given",
+      "quote": "ECG Given \u2713"
+    },
+    {
+      "name": "ECHO",
+      "value": "Given",
+      "quote": "ECHO Given \u2713"
+    },
+    {
+      "name": "Patient IP Bands",
+      "value": "Removed",
+      "quote": "PATIENT IP BANDS Removed \u2713"
+    },
+    {
+      "name": "IV Cannula",
+      "value": "not removed to be discharge",
+      "quote": "IV CANNULA not removed to be discharge"
+    },
+    {
+      "name": "CVP",
+      "value": "N/A",
+      "quote": "CVP N/A"
+    },
+    {
+      "name": "Oxygen",
+      "value": "N/A",
+      "quote": "OXYGEN N/A"
+    },
+    {
+      "name": "Other Reports or Forms",
+      "value": "Given",
+      "quote": "OTHER REPORTS OR FORMS Given \u2713"
+    },
+    {
+      "name": "OPD File and Old Reports",
+      "value": "Given",
+      "quote": "OPD FILE AND OLD REPORTS Given \u2713"
+    },
+    {
+      "name": "Billing Clearance",
+      "value": "clear",
+      "quote": "BILLING CLEARANCE clear \u2713"
+    },
+    {
+      "name": "ICU Chart",
+      "value": "Attached",
+      "quote": "ICU Chart Attached"
+    }
+  ],
+  "notes": "The checklist is mostly complete with some items marked as N/A.",
+  "page_no": 24,
+  "cache_key": "extract_v1_a858e0bc89845d10"
+}

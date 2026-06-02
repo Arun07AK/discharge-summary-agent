@@ -1,0 +1,34 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies 9/12/23\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n\n12PM Patient file send to discharge\nsummary & billing\n\n2PM - file received to summary\n& billing\n- advise medications explained\n- results educations given\n- opd file prepared summary\nall original reports send to patient attend\n\n3PM - op board announced\n- no comments not required\n- re discharge because\nmedications advised\n- billing clearance & clearance\nship received\n\n4PM - patient got discharge.\n\nNB: All injections to be initiated by persons administering and witnessing\n* Date Of Admission\n** Known Drug Allergies\n\nNO HURT HURTS HURTS HURTS HURTS\nHURT LITTLE BIT LITTLE MORE EVEN MORE WHOLE LOT WORST",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "9/12/23",
+      "quote": "Known Drug Allergies 9/12/23"
+    },
+    {
+      "name": "12PM Observation",
+      "value": "Patient file send to discharge summary & billing",
+      "quote": "12PM Patient file send to discharge summary & billing"
+    },
+    {
+      "name": "2PM Observation",
+      "value": "file received to summary & billing, advise medications explained, results educations given, opd file prepared summary all original reports send to patient attend",
+      "quote": "2PM - file received to summary & billing - advise medications explained - results educations given - opd file prepared summary all original reports send to patient attend"
+    },
+    {
+      "name": "3PM Observation",
+      "value": "op board announced, no comments not required, re discharge because medications advised, billing clearance & clearance ship received",
+      "quote": "3PM - op board announced - no comments not required - re discharge because medications advised - billing clearance & clearance ship received"
+    },
+    {
+      "name": "4PM Observation",
+      "value": "patient got discharge",
+      "quote": "4PM - patient got discharge."
+    }
+  ],
+  "notes": "",
+  "page_no": 23,
+  "cache_key": "extract_v1_2f2da0a726ca04b8"
+}

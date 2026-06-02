@@ -1,0 +1,59 @@
+{
+  "ocr_text": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION\n\nHISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\nfatigue since 3 days and fever since yesterday.\nInitially she was treated at local clinic.\n\nPAST HISTORY: K/C/O Thyroid disorder on treatment.\n\nPHYSICAL EXAMINATION:\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air.\nCNS-Conscious Oriented\nCVS-S1S2(+)\nRS-B/L NVBS(+)\nPA-Soft, non tender\n\nINVESTIGATIONS:\nReports Enclosed\n\nCOURSE IN THE HOSPITAL:\nPatient presented to us with above mentioned complaints. After evaluation, she\nwas admitted to ward. Initial investigations showed normal CBC. Serum\ncreatinine (1.65mg/dl) done was elevated. Serum electrolytes done showed low\nserum sodium(128.00mmol/L). Urine routine done showed ketone bodies(+), 10-\n12/hpf of pus cells, 15-20/hpf of epithelial cells with presence of bactreia hence\nurine culture and sensitivity sent- report awaited. She was treated with IV fluids,",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Diagnosis",
+      "value": "1) Acute Gastroenteritis with Dehydration, 2) Urinary Tract Infection",
+      "quote": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION"
+    },
+    {
+      "name": "History",
+      "value": "Multiple episodes of loose stools, 2-3 episodes of vomiting, fatigue since 3 days and fever since yesterday",
+      "quote": "HISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\nfatigue since 3 days and fever since yesterday."
+    },
+    {
+      "name": "Past History",
+      "value": "Thyroid disorder on treatment",
+      "quote": "PAST HISTORY: K/C/O Thyroid disorder on treatment."
+    },
+    {
+      "name": "Physical Examination",
+      "value": "PR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air",
+      "quote": "PHYSICAL EXAMINATION:\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air."
+    },
+    {
+      "name": "CNS",
+      "value": "Conscious Oriented",
+      "quote": "CNS-Conscious Oriented"
+    },
+    {
+      "name": "CVS",
+      "value": "S1S2(+)",
+      "quote": "CVS-S1S2(+)"
+    },
+    {
+      "name": "RS",
+      "value": "B/L NVBS(+)",
+      "quote": "RS-B/L NVBS(+)"
+    },
+    {
+      "name": "PA",
+      "value": "Soft, non tender",
+      "quote": "PA-Soft, non tender"
+    },
+    {
+      "name": "Investigations",
+      "value": "Reports Enclosed",
+      "quote": "INVESTIGATIONS:\nReports Enclosed"
+    },
+    {
+      "name": "Course in the Hospital",
+      "value": "Patient presented with complaints, admitted to ward, normal CBC, elevated serum creatinine (1.65mg/dl), low serum sodium (128.00mmol/L), urine routine showed ketone bodies(+), 10-12/hpf of pus cells, 15-20/hpf of epithelial cells, urine culture and sensitivity sent, report awaited",
+      "quote": "COURSE IN THE HOSPITAL:\nPatient presented to us with above mentioned complaints. After evaluation, she\nwas admitted to ward. Initial investigations showed normal CBC. Serum\ncreatinine (1.65mg/dl) done was elevated. Serum electrolytes done showed low\nserum sodium(128.00mmol/L). Urine routine done showed ketone bodies(+), 10-\n12/hpf of pus cells, 15-20/hpf of epithelial cells with presence of bactreia hence\nurine culture and sensitivity sent- report awaited."
+    }
+  ],
+  "notes": "Result marked awaited for urine culture and sensitivity.",
+  "page_no": 1,
+  "cache_key": "extract_v1_2e8335cd5d0f335a"
+}

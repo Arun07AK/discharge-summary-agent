@@ -1,0 +1,79 @@
+{
+  "ocr_text": "CASE RECORD\n/ ADMISSION RECORD (2)\nExamination:\nO/E Conscious, oriented\nGeneral Physical:\nWell Built\nPR: 116 b/m BP: 87/50 mm Hg RR: 16 b/m SPO2: 99 %\nWt: kg GRBS: 443. mg/dL Temp: 98.3 \u00b0F\nPallor \u25a1 Icterus \u25a1 clubbing \u25a1 kolinychia \u25a1 Lymphadenopathy \u25a1 Edema \u25a1\nSystemic examination:\nCNS: 1) GCS: M6/V5/E4 6/5/4 _____/15\n2) Pupils: B/L 2mm eq\n3) Tone:\n4) Plantar\n5) Power:\n6) Meningeal Signs\n7) DTR:\n8) Involuntary movements:\nCVS: S1 S2 Murmurs \u25a1 Grade I II III IV Gallop \u25a1\nRS : Efforts : Normal \u25a1 Poor \u25a1 Increased \u25a1 Acidotic \u25a1\nRetractions: Subcostal \u25a1 Intercostal \u25a1 Sublotic \u25a1\nAir entry : B/L Equal \u25a1 Decreased Air entry : Left \u25a1 Right \u25a1\nChest sounds: Ronchi \u25a1 Crepts \u25a1 Stridor \u25a1\nPA : Soft \u25a1 Distention \u25a1 BS \u25a1 Liver span ______ cms, Spleen span ______ cms, AG ______ cms",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Examination",
+      "value": "Conscious, oriented",
+      "quote": "O/E Conscious, oriented"
+    },
+    {
+      "name": "General Physical",
+      "value": "Well Built",
+      "quote": "Well Built"
+    },
+    {
+      "name": "Pulse Rate",
+      "value": "116 b/m",
+      "quote": "PR: 116 b/m"
+    },
+    {
+      "name": "Blood Pressure",
+      "value": "87/50 mm Hg",
+      "quote": "BP: 87/50 mm Hg"
+    },
+    {
+      "name": "Respiratory Rate",
+      "value": "16 b/m",
+      "quote": "RR: 16 b/m"
+    },
+    {
+      "name": "SPO2",
+      "value": "99%",
+      "quote": "SPO2: 99 %"
+    },
+    {
+      "name": "GRBS",
+      "value": "443 mg/dL",
+      "quote": "GRBS: 443. mg/dL"
+    },
+    {
+      "name": "Temperature",
+      "value": "98.3 \u00b0F",
+      "quote": "Temp: 98.3 \u00b0F"
+    },
+    {
+      "name": "GCS",
+      "value": "6/5/4",
+      "quote": "GCS: M6/V5/E4 6/5/4"
+    },
+    {
+      "name": "Pupils",
+      "value": "B/L 2mm eq",
+      "quote": "Pupils: B/L 2mm eq"
+    },
+    {
+      "name": "CVS",
+      "value": "S1 S2",
+      "quote": "CVS: S1 S2"
+    },
+    {
+      "name": "Retractions",
+      "value": "Subcostal",
+      "quote": "Retractions: Subcostal"
+    },
+    {
+      "name": "Air Entry",
+      "value": "B/L Equal",
+      "quote": "Air entry : B/L Equal"
+    },
+    {
+      "name": "PA",
+      "value": "Soft",
+      "quote": "PA : Soft"
+    }
+  ],
+  "notes": "No abnormalities noted in pallor, icterus, clubbing, kolinychia, lymphadenopathy, or edema.",
+  "page_no": 47,
+  "cache_key": "extract_v1_1e24a63f67da03de"
+}

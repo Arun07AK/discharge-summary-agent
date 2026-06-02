@@ -1,0 +1,64 @@
+{
+  "ocr_text": "CONSULTATION SHEET\n\nKnown Drug Allergies\n\nDate :\n\nNOT KNOWN\n\n27/12/26\n11:30 AM\n\nCISLB DI.\n\ncore details received\n\ncare of uncontrolled T2 DM.\n\nAKI\n\nUC : fair\n\nO/E\nBP - 110/70 mmHg\nPR - 117 bpm\nSPO2 - 94%\nPA - Soft\n\nCNS - Conscious, oriented\nCVS - S1 S2\nRS - B/L AEE\n\nAdv:\nUSG abd & pelvis - stat\n\nERBS 2nd hourly\n\n- CBC\n- S. Urea\n- Urine routine\n- S. Na+\n\nShift to ward by evening",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "NOT KNOWN",
+      "quote": "NOT KNOWN"
+    },
+    {
+      "name": "Date",
+      "value": "27/12/26",
+      "quote": "27/12/26"
+    },
+    {
+      "name": "Time",
+      "value": "11:30 AM",
+      "quote": "11:30 AM"
+    },
+    {
+      "name": "BP",
+      "value": "110/70 mmHg",
+      "quote": "BP - 110/70 mmHg"
+    },
+    {
+      "name": "PR",
+      "value": "117 bpm",
+      "quote": "PR - 117 bpm"
+    },
+    {
+      "name": "SPO2",
+      "value": "94%",
+      "quote": "SPO2 - 94%"
+    },
+    {
+      "name": "PA",
+      "value": "Soft",
+      "quote": "PA - Soft"
+    },
+    {
+      "name": "CNS",
+      "value": "Conscious, oriented",
+      "quote": "CNS - Conscious, oriented"
+    },
+    {
+      "name": "CVS",
+      "value": "S1 S2",
+      "quote": "CVS - S1 S2"
+    },
+    {
+      "name": "RS",
+      "value": "B/L AEE",
+      "quote": "RS - B/L AEE"
+    },
+    {
+      "name": "Advice",
+      "value": "USG abd & pelvis - stat, ERBS 2nd hourly, CBC, S. Urea, Urine routine, S. Na+, Shift to ward by evening",
+      "quote": "USG abd & pelvis - stat\n\nERBS 2nd hourly\n\n- CBC\n- S. Urea\n- Urine routine\n- S. Na+\n\nShift to ward by evening"
+    }
+  ],
+  "notes": "The document mentions care for uncontrolled T2 DM and AKI.",
+  "page_no": 49,
+  "cache_key": "extract_v1_b92ee9d3bd0aef5d"
+}

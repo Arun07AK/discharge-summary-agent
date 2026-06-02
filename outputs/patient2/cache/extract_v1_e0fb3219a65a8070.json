@@ -1,0 +1,29 @@
+{
+  "ocr_text": "DRUG CHART (2)\nDRUGS IN ONLY CAPITAL LETTERS & SIGNED BY DOCTOR\nWeight: 71 KG\nNEBULISATION\nDrug & Dosage\n\nDate Doctor\u2019s signature\n\nDrug & Dosage\n\nDate Doctor\u2019s signature\n\nDrug & Dosage\n\nDate Doctor\u2019s signature\n\nONCE ONLY AND PREMEDICATION DRUGS:\nDate Time Drug (Approved Name) Dose Route Min | Hr Dr.\u2019s Sign. Given by\n\nINTRAVENOUS FLUIDS AND CONTINUOUS INFUSIONS:\nDate Time IV Fluid Type Ml/Hr Stop order\n28/2/26 1 PM NS 1PL @ 150 ml/hr\norally soft diet",
+  "legibility": "high",
+  "fields": [
+    {
+      "name": "Weight",
+      "value": "71 KG",
+      "quote": "Weight: 71 KG"
+    },
+    {
+      "name": "IV Fluid Date Time",
+      "value": "28/2/26 1 PM",
+      "quote": "28/2/26 1 PM"
+    },
+    {
+      "name": "IV Fluid Type",
+      "value": "NS 1PL @ 150 ml/hr",
+      "quote": "NS 1PL @ 150 ml/hr"
+    },
+    {
+      "name": "Oral Diet",
+      "value": "orally soft diet",
+      "quote": "orally soft diet"
+    }
+  ],
+  "notes": "No entries under 'NEBULISATION' and 'ONCE ONLY AND PREMEDICATION DRUGS'.",
+  "page_no": 45,
+  "cache_key": "extract_v1_e0fb3219a65a8070"
+}

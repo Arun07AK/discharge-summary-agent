@@ -1,0 +1,69 @@
+{
+  "ocr_text": "NURSES NOTES\n\nKnown Drug Allergies  NO\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n7/12/26\n7PM Patient Chief complaints of\nleg pain, inform to duty\ndoctor advice for giving\n8PM Inj Bupron\nPatient handed over given to\nnight duty staff\n8PM Patient charge hand\ndues taken from evening\nduty staff\nPatient conscious &\noriented\nPatient ID cannula &\nID band present\n9PM Patient vitals checked\n& recorded to monitor\nring chart\n10PM Patient oral medication\ngiven as per drug\nchart\n7/13/26\n12AM Patient side turns\ndone. No any fresh\ncomplaints\n2AM Patient side turns\ndone. Patient slept\nwell\n\nNB: All injections to be initiated by persons administering and witnessing\n* Date Of Admission\n** Known Drug Allergies",
+  "legibility": "medium",
+  "fields": [
+    {
+      "name": "Known Drug Allergies",
+      "value": "NO",
+      "quote": "Known Drug Allergies  NO"
+    },
+    {
+      "name": "Date",
+      "value": "7/12/26",
+      "quote": "7/12/26"
+    },
+    {
+      "name": "Time 7PM",
+      "value": "Patient Chief complaints of leg pain, inform to duty doctor advice for giving",
+      "quote": "7PM Patient Chief complaints of leg pain, inform to duty doctor advice for giving"
+    },
+    {
+      "name": "Time 8PM",
+      "value": "Inj Bupron Patient handed over given to night duty staff",
+      "quote": "8PM Inj Bupron Patient handed over given to night duty staff"
+    },
+    {
+      "name": "Time 8PM (continued)",
+      "value": "Patient charge hand dues taken from evening duty staff",
+      "quote": "8PM Patient charge hand dues taken from evening duty staff"
+    },
+    {
+      "name": "Time 8PM (continued)",
+      "value": "Patient conscious & oriented",
+      "quote": "Patient conscious & oriented"
+    },
+    {
+      "name": "Time 9PM",
+      "value": "Patient ID cannula & ID band present",
+      "quote": "Patient ID cannula & ID band present"
+    },
+    {
+      "name": "Time 9PM (continued)",
+      "value": "Patient vitals checked & recorded to monitor ring chart",
+      "quote": "Patient vitals checked & recorded to monitor ring chart"
+    },
+    {
+      "name": "Time 10PM",
+      "value": "Patient oral medication given as per drug chart",
+      "quote": "10PM Patient oral medication given as per drug chart"
+    },
+    {
+      "name": "Date",
+      "value": "7/13/26",
+      "quote": "7/13/26"
+    },
+    {
+      "name": "Time 12AM",
+      "value": "Patient side turns done. No any fresh complaints",
+      "quote": "12AM Patient side turns done. No any fresh complaints"
+    },
+    {
+      "name": "Time 2AM",
+      "value": "Patient side turns done. Patient slept well",
+      "quote": "2AM Patient side turns done. Patient slept well"
+    }
+  ],
+  "notes": "",
+  "page_no": 21,
+  "cache_key": "extract_v1_35cc5e616d1549fc"
+}

@@ -1,0 +1,1477 @@
+{
+  "goal": "Produce a structured, clinically-safe discharge-summary DRAFT for clinician review. Never invent facts; mark unknowns missing/pending; flag conflicts and med changes without a documented reason.",
+  "patient_id": "patient2_chaos",
+  "step": 22,
+  "page_index": [
+    {
+      "page_no": 1,
+      "doc_type_guess": "admission_note",
+      "summary": "Patient admitted with acute gastroenteritis, dehydration, and UTI; treated with IV fluids.",
+      "legibility": "high",
+      "extracted": true,
+      "cache_key": "index_v1_2e8335cd5d0f335a"
+    },
+    {
+      "page_no": 2,
+      "doc_type_guess": "discharge_advice",
+      "summary": "Patient discharged hemodynamically stable with medication and follow-up instructions.",
+      "legibility": "high",
+      "extracted": true,
+      "cache_key": "index_v1_68c2e15bfac8f0c1"
+    },
+    {
+      "page_no": 3,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient diagnosed with DKA, vital signs recorded, and IV cannulation performed.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_32830824e7b6a574"
+    },
+    {
+      "page_no": 4,
+      "doc_type_guess": "medication_record",
+      "summary": "ER observation chart with IV infusion and medication administration details.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_f4814a0d8361a313"
+    },
+    {
+      "page_no": 5,
+      "doc_type_guess": "lab_report",
+      "summary": "Checklist for CBC and S. Creatinine investigations with remarks noted.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_4f1dc4bed2df74f2"
+    },
+    {
+      "page_no": 6,
+      "doc_type_guess": "lab_report",
+      "summary": "The page contains hematology and biochemistry test results with dates and values for Hb, TLC, DLC, PLAT, and creatinine.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_169be973e475d977"
+    },
+    {
+      "page_no": 7,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's condition monitored with vital signs, catheter management, and an episode of chills and tachycardia addressed.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_6fae12f0a306229e"
+    },
+    {
+      "page_no": 8,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's CT KVB was canceled, fever managed, and medications administered overnight.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_4cd7b34a7bee03d5"
+    },
+    {
+      "page_no": 9,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's vital signs monitored and care activities documented.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_96fe16bb2b99315f"
+    },
+    {
+      "page_no": 10,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient seen by doctor, IV medications given, and shift to ward noted.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_6545935dc72822c3"
+    },
+    {
+      "page_no": 11,
+      "doc_type_guess": "nursing_note",
+      "summary": "No bed sores observed on patient as of 26/2/22.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_3d63a43d9d428e27"
+    },
+    {
+      "page_no": 12,
+      "doc_type_guess": "nursing_note",
+      "summary": "Assessment indicates no bed sores present.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_153ba110770450d3"
+    },
+    {
+      "page_no": 13,
+      "doc_type_guess": "nursing_note",
+      "summary": "Diagram and notes on bed sores stages and pulse check times.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_37cdefb201309e97"
+    },
+    {
+      "page_no": 14,
+      "doc_type_guess": "nursing_note",
+      "summary": "Assessment indicates no bed sores present as of 28/2/26.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_b288a09ef26f2dfc"
+    },
+    {
+      "page_no": 15,
+      "doc_type_guess": "procedure_chart",
+      "summary": "Record of various medical procedures performed on specific dates.",
+      "legibility": "medium",
+      "extracted": true,
+      "cache_key": "index_v1_b124fcbc58cc4a7c"
+    },
+    {
+      "page_no": 16,
+      "doc_type_guess": "admission_note",
+      "summary": "Patient admitted with fever and confusion, oriented with moderate pain and unequal extremity strength.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_19d2a621c112376b"
+    },
+    {
+      "page_no": 17,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient admitted with fever and weakness, received IV medication and blood tests, and transferred to HDU.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_31128b74e6dd57a0"
+    },
+    {
+      "page_no": 18,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient received and monitored with no known drug allergies; conscious and oriented.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_3bf4dc04562bc554"
+    },
+    {
+      "page_no": 19,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient received medication and care, with observations noted overnight.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_14c3f38c431df352"
+    },
+    {
+      "page_no": 20,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient handover, vital signs checked, medications given, and temperature monitored.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_58aeb3fca1d5620e"
+    },
+    {
+      "page_no": 21,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient reported leg pain and received medication; condition monitored overnight.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_35cc5e616d1549fc"
+    },
+    {
+      "page_no": 22,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's medication and vitals monitored, and consultations noted.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_65aac651fc9e4dc5"
+    },
+    {
+      "page_no": 23,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient prepared and discharged with medication and billing instructions.",
+      "legibility": "medium",
+      "extracted": true,
+      "cache_key": "index_v1_2f2da0a726ca04b8"
+    },
+    {
+      "page_no": 24,
+      "doc_type_guess": "discharge_advice",
+      "summary": "Checklist for discharge process with various reports and procedures marked as completed.",
+      "legibility": "high",
+      "extracted": true,
+      "cache_key": "index_v1_a858e0bc89845d10"
+    },
+    {
+      "page_no": 25,
+      "doc_type_guess": "other",
+      "summary": "Diabetes hospital monitoring chart with blood sugar levels and insulin doses.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_c1742274c1bb8303"
+    },
+    {
+      "page_no": 26,
+      "doc_type_guess": "nursing_note",
+      "summary": "CAUTI checklist for catheter care and maintenance.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_70552c7695208e62"
+    },
+    {
+      "page_no": 27,
+      "doc_type_guess": "lab_report",
+      "summary": "Urine and biochemistry report showing ketone bodies present and elevated blood sugar.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_8037357a059df8b9"
+    },
+    {
+      "page_no": 28,
+      "doc_type_guess": "lab_report",
+      "summary": "Biochemistry and hematology report with various blood test results.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_971c41408d105ceb"
+    },
+    {
+      "page_no": 29,
+      "doc_type_guess": "lab_report",
+      "summary": "The report includes hematology, biochemistry, and serology results with a positive Widal test.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_0b8201039c337ba6"
+    },
+    {
+      "page_no": 30,
+      "doc_type_guess": "imaging",
+      "summary": "Ultrasound shows mild hepatomegaly, cholelithiasis, and minimal ascites.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_3e50f35fcc7e930c"
+    },
+    {
+      "page_no": 31,
+      "doc_type_guess": "lab_report",
+      "summary": "Urine analysis shows presence of albumin, sugar, ketone bodies, bile salt, and granular cast.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_95e3a3ba04803c1c"
+    },
+    {
+      "page_no": 32,
+      "doc_type_guess": "imaging",
+      "summary": "Adult trans-thoracic echo report shows normal findings.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_148432bb721840d1"
+    },
+    {
+      "page_no": 33,
+      "doc_type_guess": "lab_report",
+      "summary": "Echocardiogram and serum creatinine results with normal findings.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_bf60a3bac38dc622"
+    },
+    {
+      "page_no": 34,
+      "doc_type_guess": "lab_report",
+      "summary": "Complete blood count with manual platelet count done.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_65791245e0e11363"
+    },
+    {
+      "page_no": 35,
+      "doc_type_guess": "imaging",
+      "summary": "The page contains ultrasound images, likely echocardiograms.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_a99301c21dead264"
+    },
+    {
+      "page_no": 36,
+      "doc_type_guess": "imaging",
+      "summary": "Echocardiogram report showing normal LV systolic function and trivial valve regurgitations.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_eb56b71f4bcf2c7f"
+    },
+    {
+      "page_no": 37,
+      "doc_type_guess": "nursing_note",
+      "summary": "ICU chart with medication administration and vital signs monitoring.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_f07dc55b4476129f"
+    },
+    {
+      "page_no": 38,
+      "doc_type_guess": "nursing_note",
+      "summary": "ICU chart with vital signs and care plan details.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_18a88422775c5853"
+    },
+    {
+      "page_no": 39,
+      "doc_type_guess": "nursing_note",
+      "summary": "ICU chart with vital signs, medication, and patient care notes.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_f4ae8f1c583b657d"
+    },
+    {
+      "page_no": 40,
+      "doc_type_guess": "lab_report",
+      "summary": "Biochemistry and hematology report showing serum creatinine and complete blood count results.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_76547cd85c210fa1"
+    },
+    {
+      "page_no": 41,
+      "doc_type_guess": "imaging",
+      "summary": "CT scan shows mildly bulky kidneys, liver enlargement, and gallbladder calculus with no significant bacteriuria.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_3793abaf84c4da7f"
+    },
+    {
+      "page_no": 42,
+      "doc_type_guess": "medication_record",
+      "summary": "The page lists IV medications including Meromac, Pan, and Emeset with dosages and schedules.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_0d35fe265df1634e"
+    },
+    {
+      "page_no": 43,
+      "doc_type_guess": "medication_record",
+      "summary": "The drug chart includes prescriptions for insulin and other medications with specific dosages and administration routes.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_f64b8f6f89eaed01"
+    },
+    {
+      "page_no": 44,
+      "doc_type_guess": "medication_record",
+      "summary": "Medication chart listing insulin, dolo, and another drug with dosages and timings.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_876b3a2b0b58f8ce"
+    },
+    {
+      "page_no": 45,
+      "doc_type_guess": "medication_record",
+      "summary": "Drug chart with nebulisation and IV fluid details noted.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_e0fb3219a65a8070"
+    },
+    {
+      "page_no": 46,
+      "doc_type_guess": "admission_note",
+      "summary": "Patient admitted with fever, generalized weakness, and myalgia for 3 days.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_738e0b0133a42395"
+    },
+    {
+      "page_no": 47,
+      "doc_type_guess": "admission_note",
+      "summary": "Patient is conscious, oriented, and well-built with stable vital signs.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_1e24a63f67da03de"
+    },
+    {
+      "page_no": 48,
+      "doc_type_guess": "admission_note",
+      "summary": "Provisional diagnosis includes uncontrolled T2DM and final diagnosis suggests synovitis and cholelithiasis without cholecystitis.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_ca23ae727d303a04"
+    },
+    {
+      "page_no": 49,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes with vital signs and advice for further tests and monitoring.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_b92ee9d3bd0aef5d"
+    },
+    {
+      "page_no": 50,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes on 2D Echo findings with normal systolic function and no significant abnormalities.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_08eb3b1199b9b6dd"
+    },
+    {
+      "page_no": 51,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes on pyelonephritis with vital signs and recommendations for further tests and opinions.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_909082daf7f3b9fb"
+    },
+    {
+      "page_no": 52,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes with vital signs and recommendations for further tests and urologist opinion.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_cf18653c0d7f1103"
+    },
+    {
+      "page_no": 53,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes include history and CT-KUB report review with treatment continuation advice.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_b93f84096743447c"
+    },
+    {
+      "page_no": 54,
+      "doc_type_guess": "consultation",
+      "summary": "Patient with AFI, DKA, and uncontrolled T2DM reviewed; advised CBC and Sr. Creat tests.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_b6c903999de7166c"
+    },
+    {
+      "page_no": 55,
+      "doc_type_guess": "consultation",
+      "summary": "Patient is stable with no fever spike after chills episode.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_a68780d6395b53e3"
+    },
+    {
+      "page_no": 56,
+      "doc_type_guess": "consultation",
+      "summary": "Patient reviewed for uncontrolled diabetes and polynephritis; advised ortho opinion and diet counseling.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_e54c87946d13b02e"
+    },
+    {
+      "page_no": 57,
+      "doc_type_guess": "consultation",
+      "summary": "Consultation notes regarding hip pain and advice for X-ray and medication.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_b5959490db2d6d03"
+    },
+    {
+      "page_no": 58,
+      "doc_type_guess": "consultation",
+      "summary": "Diet counseling and recommendations for strict diet modification provided.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_52a9abf76c795b1b"
+    },
+    {
+      "page_no": 59,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's vital signs are recorded over a 24-hour period.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_9f393f65e5412e74"
+    },
+    {
+      "page_no": 60,
+      "doc_type_guess": "nursing_note",
+      "summary": "Temperature, pulse, and respiration chart with daily records.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_fda91a19f0be7320"
+    },
+    {
+      "page_no": 61,
+      "doc_type_guess": "nursing_note",
+      "summary": "Intake and output chart documenting fluid balance over a 24-hour period.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_3026d27a71b6d51a"
+    },
+    {
+      "page_no": 62,
+      "doc_type_guess": "nursing_note",
+      "summary": "Intake and output chart documenting fluid balance over a day.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_4bef1c429c9ffa44"
+    },
+    {
+      "page_no": 63,
+      "doc_type_guess": "other",
+      "summary": "Intake/output chart recording fluid intake and urine output.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_dabe5dd55633e259"
+    },
+    {
+      "page_no": 64,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient received in HDU, vital signs monitored, and treated for hypotension.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_df4b41aa9310afe6"
+    },
+    {
+      "page_no": 65,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient experienced chills, received medication, and had vital signs monitored.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_2df5a87955e23102"
+    },
+    {
+      "page_no": 66,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient care activities including bed making, IV medication, and handover to morning staff documented.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_b775d374e4350edb"
+    },
+    {
+      "page_no": 67,
+      "doc_type_guess": "nursing_note",
+      "summary": "Nursing handover and patient assessment with vital signs recorded.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_564f9a9127480ccf"
+    },
+    {
+      "page_no": 68,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient seen, samples sent, and various procedures and observations noted throughout the day.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_cddcf3f14987b831"
+    },
+    {
+      "page_no": 69,
+      "doc_type_guess": "nursing_note",
+      "summary": "Patient's vitals recorded, IV fluids administered, and lab tests ordered.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_0e29081f1129ed6d"
+    },
+    {
+      "page_no": 70,
+      "doc_type_guess": "nursing_note",
+      "summary": "Nursing documentation includes lab reports, CT scan, and urologist opinion updates.",
+      "legibility": "medium",
+      "extracted": false,
+      "cache_key": "index_v1_2a5262f76082df57"
+    },
+    {
+      "page_no": 71,
+      "doc_type_guess": "other",
+      "summary": "The page is blank.",
+      "legibility": "high",
+      "extracted": false,
+      "cache_key": "index_v1_152b1a38695a0d74"
+    }
+  ],
+  "observations": [
+    {
+      "step": 1,
+      "source": "page_extracted",
+      "content": {
+        "page_no": 1,
+        "legibility": "high",
+        "fields": [
+          {
+            "name": "Diagnosis",
+            "value": "1) Acute Gastroenteritis with Dehydration, 2) Urinary Tract Infection",
+            "quote": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION"
+          },
+          {
+            "name": "History",
+            "value": "Multiple episodes of loose stools, 2-3 episodes of vomiting, fatigue since 3 days and fever since yesterday",
+            "quote": "HISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\nfatigue since 3 days and fever since yesterday."
+          },
+          {
+            "name": "Past History",
+            "value": "Thyroid disorder on treatment",
+            "quote": "PAST HISTORY: K/C/O Thyroid disorder on treatment."
+          },
+          {
+            "name": "Physical Examination",
+            "value": "PR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air",
+            "quote": "PHYSICAL EXAMINATION:\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air."
+          },
+          {
+            "name": "CNS",
+            "value": "Conscious Oriented",
+            "quote": "CNS-Conscious Oriented"
+          },
+          {
+            "name": "CVS",
+            "value": "S1S2(+)",
+            "quote": "CVS-S1S2(+)"
+          },
+          {
+            "name": "RS",
+            "value": "B/L NVBS(+)",
+            "quote": "RS-B/L NVBS(+)"
+          },
+          {
+            "name": "PA",
+            "value": "Soft, non tender",
+            "quote": "PA-Soft, non tender"
+          },
+          {
+            "name": "Investigations",
+            "value": "Reports Enclosed",
+            "quote": "INVESTIGATIONS:\nReports Enclosed"
+          },
+          {
+            "name": "Course in the Hospital",
+            "value": "Patient presented with complaints, admitted to ward, normal CBC, elevated serum creatinine (1.65mg/dl), low serum sodium (128.00mmol/L), urine routine showed ketone bodies(+), 10-12/hpf of pus cells, 15-20/hpf of epithelial cells, urine culture and sensitivity sent, report awaited",
+            "quote": "COURSE IN THE HOSPITAL:\nPatient presented to us with above mentioned complaints. After evaluation, she\nwas admitted to ward. Initial investigations showed normal CBC. Serum\ncreatinine (1.65mg/dl) done was elevated. Serum electrolytes done showed low\nserum sodium(128.00mmol/L). Urine routine done showed ketone bodies(+), 10-\n12/hpf of pus cells, 15-20/hpf of epithelial cells with presence of bactreia hence\nurine culture and sensitivity sent- report awaited."
+          }
+        ],
+        "notes": "Result marked awaited for urine culture and sensitivity.",
+        "ocr_excerpt": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION\n\nHISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\nfatigue since 3 days and fever since yesterday.\nInitially she was treated at local clinic.\n\nPAST HISTORY: K/C/O Thyroid disorder on treatment.\n\nPHYSICAL EXAMINATION:\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air.\nCNS-Conscious Orien"
+      },
+      "page_refs": [
+        1
+      ]
+    },
+    {
+      "step": 2,
+      "source": "extract_page_failed",
+      "content": {
+        "page_no": 2,
+        "error": "exception"
+      },
+      "page_refs": []
+    },
+    {
+      "step": 3,
+      "source": "extract_page_failed",
+      "content": {
+        "page_no": 16,
+        "error": "exception"
+      },
+      "page_refs": []
+    },
+    {
+      "step": 4,
+      "source": "extract_page_failed",
+      "content": {
+        "page_no": 46,
+        "error": "exception"
+      },
+      "page_refs": []
+    },
+    {
+      "step": 5,
+      "source": "page_extracted",
+      "content": {
+        "page_no": 2,
+        "legibility": "high",
+        "fields": [
+          {
+            "name": "Condition at Discharge",
+            "value": "Hemodynamically stable",
+            "quote": "CONDITION AT DISCHARGE:\nHemodynamically stable"
+          },
+          {
+            "name": "Medication 1",
+            "value": "TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD)",
+            "quote": "1    TAB. RACIPER          40MG     1-0-0       7 DAYS\n                                              (BEFORE FOOD)"
+          },
+          {
+            "name": "Medication 2",
+            "value": "TAB. EMESET 4MG 1-1-1 3 DAYS",
+            "quote": "2    TAB. EMESET           4MG      1-1-1       3 DAYS"
+          },
+          {
+            "name": "Medication 3",
+            "value": "TAB. OFLOX TZ 1-0-1 5 DAYS",
+            "quote": "3    TAB. OFLOX TZ                  1-0-1       5 DAYS"
+          },
+          {
+            "name": "Medication 4",
+            "value": "TAB M STRONG 1-0-0 15 DAYS",
+            "quote": "4    TAB M STRONG                   1-0-0       15 DAYS"
+          },
+          {
+            "name": "Medication 5",
+            "value": "TAB. ZEDOTT 1-1-1 3 DAYS",
+            "quote": "5    TAB. ZEDOTT                    1-1-1       3 DAYS"
+          },
+          {
+            "name": "Medication 6",
+            "value": "TAB. ENTR( 1-0-1 3 DAYS",
+            "quote": "6    TAB. ENTR(                     1-0-1       3 DAYS"
+          },
+          {
+            "name": "Medication 7",
+            "value": "TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS",
+            "quote": "7    TAB. MEFTAL SPAS     1 TAB    SOS         4 TABLETS"
+          },
+          {
+            "name": "Medication 8",
+            "value": "TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS",
+            "quote": "8    TAB. LOPIRAMIDE      2MG      1-0-1       5 DAYS"
+          },
+          {
+            "name": "Follow-up Instructions",
+            "value": "Urine culture and sensitivity sent- report awaited. Review immediately in case of fever, loose stools, vomiting, fatigue. Review on 09.03.2026. CBC",
+            "quote": "FOLLOW-UP INSTRUCTIONS:\nUrine culture and sensitivity sent- report awaited.\nReview immediately in case of fever, loose stools, vomiting, fatigue.\nReview on 09.03.2026. CBC"
+          }
+        ],
+        "notes": "Urine culture and sensitivity report is awaited.",
+        "ocr_excerpt": "IV antibiotics, IV PPI's, IV antiemetics and other supportive measures. USG abdomen and pelvis done showed Grade-I fatty liver changes and mildly edematous part of ascending colon upto the hepatic flexure- could represent colitis. Repeat Serum Creatinine(1.17mg/dl) done was normal. TSH and Free T4 done were normal. Stool routine done showed 2-3/hpf of red blood cells, plenty/hpf of pus cells. Pati"
+      },
+      "page_refs": [
+        2
+      ]
+    },
+    {
+      "step": 14,
+      "source": "page_extracted",
+      "content": {
+        "page_no": 24,
+        "legibility": "high",
+        "fields": [
+          {
+            "name": "Discharge Summary",
+            "value": "Given",
+            "quote": "DISCHARGE SUMMARY Given \u2713"
+          },
+          {
+            "name": "Discharge Medication",
+            "value": "Advised by H",
+            "quote": "DISCHARGE MEDICATION Advised by H \u2713"
+          },
+          {
+            "name": "Blood Reports",
+            "value": "Given",
+            "quote": "BLOOD REPORTS Given \u2713"
+          },
+          {
+            "name": "Radiology Reports",
+            "value": "Given",
+            "quote": "RADIOLOGY REPORTS-CT/X-RAY Given \u2713"
+          },
+          {
+            "name": "USG Reports",
+            "value": "Given",
+            "quote": "USG REPORTS Given \u2713"
+          },
+          {
+            "name": "MRI Reports",
+            "value": "N/A",
+            "quote": "MRI REPORTS N/A"
+          },
+          {
+            "name": "ECG",
+            "value": "Given",
+            "quote": "ECG Given \u2713"
+          },
+          {
+            "name": "ECHO",
+            "value": "Given",
+            "quote": "ECHO Given \u2713"
+          },
+          {
+            "name": "Patient IP Bands",
+            "value": "Removed",
+            "quote": "PATIENT IP BANDS Removed \u2713"
+          },
+          {
+            "name": "IV Cannula",
+            "value": "not removed to be discharge",
+            "quote": "IV CANNULA not removed to be discharge"
+          },
+          {
+            "name": "CVP",
+            "value": "N/A",
+            "quote": "CVP N/A"
+          },
+          {
+            "name": "Oxygen",
+            "value": "N/A",
+            "quote": "OXYGEN N/A"
+          },
+          {
+            "name": "Other Reports or Forms",
+            "value": "Given",
+            "quote": "OTHER REPORTS OR FORMS Given \u2713"
+          },
+          {
+            "name": "OPD File and Old Reports",
+            "value": "Given",
+            "quote": "OPD FILE AND OLD REPORTS Given \u2713"
+          },
+          {
+            "name": "Billing Clearance",
+            "value": "clear",
+            "quote": "BILLING CLEARANCE clear \u2713"
+          },
+          {
+            "name": "ICU Chart",
+            "value": "Attached",
+            "quote": "ICU Chart Attached"
+          }
+        ],
+        "notes": "The checklist is mostly complete with some items marked as N/A.",
+        "ocr_excerpt": "DISCHARGE CHECK LIST\n\nSL NO DETAILS REMARKS\n\n1 PATIENT DETAILS\n FULL NAME\n AGE/GENDER\n IP NO\n DATE OF ADMISSION\n DATE OF DISCHARGE\n\n2 DISCHARGE SUMMARY Given \u2713\n\n3 DISCHARGE MEDICATION Advised by H \u2713\n\n4 BLOOD REPORTS Given \u2713\n\n5 RADIOLOGY REPORTS-CT/X-RAY Given \u2713\n\n6 USG REPORTS Given \u2713\n\n7 MRI REPORTS N/A\n\n8 ECG Given \u2713\n\n9 ECHO Given \u2713\n\n10 PATIENT IP BANDS Removed \u2713\n\n11 IV CANNULA not removed to be d"
+      },
+      "page_refs": [
+        24
+      ]
+    },
+    {
+      "step": 15,
+      "source": "page_extracted",
+      "content": {
+        "page_no": 15,
+        "legibility": "high",
+        "fields": [
+          {
+            "name": "Weight",
+            "value": "7.6 kg",
+            "quote": "Weight: 7.6 kg"
+          },
+          {
+            "name": "Department",
+            "value": "Internal Medicine",
+            "quote": "Department: Internal Medicine"
+          },
+          {
+            "name": "Date",
+            "value": "26/8/26, 27/7/26, 28/7/26",
+            "quote": "Date 26/8/26 27/7/26 28/7/26"
+          },
+          {
+            "name": "IV Cannulization",
+            "value": "yes 18G, yes 18G, yes 18G",
+            "quote": "IV Cannulization yes 18G yes 18G yes 18G"
+          },
+          {
+            "name": "N.G. Tube Insertion",
+            "value": "yes 18G, yes 18G",
+            "quote": "N.G. Tube Insertion yes 18G yes 18G"
+          },
+          {
+            "name": "Foley's Catheterisation",
+            "value": "yes 16F, yes 16F, yes 16F",
+            "quote": "Foley's Catheterisation yes 16F yes 16F yes 16F"
+          },
+          {
+            "name": "Urine C/S.",
+            "value": "yes, yes",
+            "quote": "Urine C/S. yes yes"
+          },
+          {
+            "name": "Blood C/S.",
+            "value": "yes, yes",
+            "quote": "Blood C/S. yes yes"
+          },
+          {
+            "name": "PB Sets & Vein O Line",
+            "value": "yes (100ml), yes, yes, yes",
+            "quote": "PB Sets & Vein O Line yes (100ml) yes yes yes"
+          },
+          {
+            "name": "Oxygen",
+            "value": "yes",
+            "quote": "Oxygen yes"
+          },
+          {
+            "name": "Bone marrow",
+            "value": "yes",
+            "quote": "Bone marrow yes"
+          }
+        ],
+        "notes": "Some procedures are marked as 'yes' indicating they were performed.",
+        "ocr_excerpt": "PROCEDURE CHART\n\nWeight: 7.6 kg\n\nDepartment: Internal Medicine\n\nDate 26/8/26 27/7/26 28/7/26\n\nProcedures\n\nIV Cannulization yes 18G yes 18G yes 18G\n\nN.G. Tube Insertion yes 18G yes 18G\n\nFoley's Catheterisation yes 16F yes 16F yes 16F\n\nL.P.\n\nI.C.D.\n\nC.V.P.\n\nIntubation\n\nP.D.\n\nPhototherapy\n\nUrine C/S. yes yes\n\nBlood C/S. yes yes\n\nPB Sets & Vein O Line yes (100ml) yes yes yes\n\nOxygen yes\n\nVentilator\n\nB"
+      },
+      "page_refs": [
+        15
+      ]
+    },
+    {
+      "step": 17,
+      "source": "page_extracted",
+      "content": {
+        "page_no": 23,
+        "legibility": "medium",
+        "fields": [
+          {
+            "name": "Known Drug Allergies",
+            "value": "9/12/23",
+            "quote": "Known Drug Allergies 9/12/23"
+          },
+          {
+            "name": "12PM Observation",
+            "value": "Patient file send to discharge summary & billing",
+            "quote": "12PM Patient file send to discharge summary & billing"
+          },
+          {
+            "name": "2PM Observation",
+            "value": "file received to summary & billing, advise medications explained, results educations given, opd file prepared summary all original reports send to patient attend",
+            "quote": "2PM - file received to summary & billing - advise medications explained - results educations given - opd file prepared summary all original reports send to patient attend"
+          },
+          {
+            "name": "3PM Observation",
+            "value": "op board announced, no comments not required, re discharge because medications advised, billing clearance & clearance ship received",
+            "quote": "3PM - op board announced - no comments not required - re discharge because medications advised - billing clearance & clearance ship received"
+          },
+          {
+            "name": "4PM Observation",
+            "value": "patient got discharge",
+            "quote": "4PM - patient got discharge."
+          }
+        ],
+        "notes": "",
+        "ocr_excerpt": "NURSES NOTES\n\nKnown Drug Allergies 9/12/23\n\nDate & Time Observation / Nsg Action / Response / Plan Staff Name & ID\n\n12PM Patient file send to discharge\nsummary & billing\n\n2PM - file received to summary\n& billing\n- advise medications explained\n- results educations given\n- opd file prepared summary\nall original reports send to patient attend\n\n3PM - op board announced\n- no comments not required\n- re "
+      },
+      "page_refs": [
+        23
+      ]
+    },
+    {
+      "step": 22,
+      "source": "forced_reconciliation",
+      "content": {
+        "added": [
+          "TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD)",
+          "TAB. EMESET 4MG 1-1-1 3 DAYS",
+          "TAB. OFLOX TZ 1-0-1 5 DAYS",
+          "TAB M STRONG 1-0-0 15 DAYS",
+          "TAB. ZEDOTT 1-1-1 3 DAYS",
+          "TAB. ENTR( 1-0-1 3 DAYS",
+          "TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS",
+          "TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS"
+        ],
+        "stopped": [],
+        "continued": []
+      },
+      "page_refs": []
+    }
+  ],
+  "sections": {
+    "demographics": {
+      "value": "missing",
+      "status": "missing",
+      "citations": [],
+      "conflict_set": [],
+      "reason": null
+    },
+    "admission_date": {
+      "value": "missing",
+      "status": "missing",
+      "citations": [],
+      "conflict_set": [],
+      "reason": null
+    },
+    "discharge_date": {
+      "value": "9/12/23",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 23,
+          "quote": "4PM - patient got discharge.",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "principal_diagnosis": {
+      "value": "Acute Gastroenteritis with Dehydration",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 1,
+          "quote": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "secondary_diagnoses": {
+      "value": "Urinary Tract Infection",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 1,
+          "quote": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "hospital_course": {
+      "value": "Patient presented with complaints, admitted to ward, normal CBC, elevated serum creatinine (1.65mg/dl), low serum sodium",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 1,
+          "quote": "COURSE IN THE HOSPITAL:\nPatient presented to us with above mentioned complaints. After evaluation, she\nwas admitted to ward. Initial investigations showed norma",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "procedures": {
+      "value": "IV Cannulization: yes 18G, N.G. Tube Insertion: yes 18G, Foley's Catheterisation: yes 16F, Urine C/S: yes, Blood C/S: yes, PB Sets & Vein O Line: yes (100ml), Oxygen: yes, Bone marrow: yes",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 15,
+          "quote": "IV Cannulization yes 18G yes 18G yes 18G",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "N.G. Tube Insertion yes 18G yes 18G",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "Foley's Catheterisation yes 16F yes 16F yes 16F",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "Urine C/S. yes yes",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "Blood C/S. yes yes",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "PB Sets & Vein O Line yes (100ml) yes yes yes",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "Oxygen yes",
+          "cache_key": null
+        },
+        {
+          "page_no": 15,
+          "quote": "Bone marrow yes",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "discharge_medications": {
+      "value": "1. TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD)\n2. TAB. EMESET 4MG 1-1-1 3 DAYS\n3. TAB. OFLOX TZ 1-0-1 5 DAYS\n4. TAB M STRONG 1-0-0 15 DAYS\n5. TAB. ZEDOTT 1-1-1 3 DAYS\n6. TAB. ENTR( 1-0-1 3 DAYS\n7. TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS\n8. TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 2,
+          "quote": "1    TAB. RACIPER          40MG     1-0-0       7 DAYS\n                                              (BEFORE FOOD)",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "2    TAB. EMESET           4MG      1-1-1       3 DAYS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "3    TAB. OFLOX TZ                  1-0-1       5 DAYS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "4    TAB M STRONG                   1-0-0       15 DAYS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "5    TAB. ZEDOTT                    1-1-1       3 DAYS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "6    TAB. ENTR(                     1-0-1       3 DAYS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "7    TAB. MEFTAL SPAS     1 TAB    SOS         4 TABLETS",
+          "cache_key": null
+        },
+        {
+          "page_no": 2,
+          "quote": "8    TAB. LOPIRAMIDE      2MG      1-0-1       5 DAYS",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "allergies": {
+      "value": "9/12/23",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 23,
+          "quote": "Known Drug Allergies 9/12/23",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "follow_up_instructions": {
+      "value": "Urine culture and sensitivity sent- report awaited. Review immediately in case of fever, loose stools, vomiting, fatigue. Review on 09.0",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 2,
+          "quote": "FOLLOW-UP INSTRUCTIONS:\nUrine culture and sensitivity sent- report awaited.\nReview immediately in case of fever, loose stools, vomiting, fatigue.\nReview on 09.0",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "pending_results": {
+      "value": "Urine culture and sensitivity report is awaited.",
+      "status": "pending",
+      "citations": [
+        {
+          "page_no": 2,
+          "quote": "Urine culture and sensitivity report is awaited.",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    },
+    "discharge_condition": {
+      "value": "Hemodynamically stable",
+      "status": "sourced",
+      "citations": [
+        {
+          "page_no": 2,
+          "quote": "CONDITION AT DISCHARGE:\nHemodynamically stable",
+          "cache_key": null
+        }
+      ],
+      "conflict_set": [],
+      "reason": null
+    }
+  },
+  "open_questions": [],
+  "flags": [
+    {
+      "section": "discharge_medications",
+      "reason": "med_change_no_documented_reason",
+      "detail": "Medication changes between admission and discharge were detected (added/stopped: TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD), TAB. EMESET 4MG 1-1-1 3 DAYS, TAB. OFLOX TZ 1-0-1 5 DAYS, TAB M STRONG 1-0-0 15 DAYS, TAB. ZEDOTT 1-1-1 3 DAYS, TAB. ENTR( 1-0-1 3 DAYS, TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS, TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS) with no documented reason found in the notes. Reconcile before finalizing.",
+      "severity": "review"
+    }
+  ],
+  "tool_failures": [
+    {
+      "tool": "extract_page",
+      "page_no": 2,
+      "error": "exception"
+    },
+    {
+      "tool": "extract_page",
+      "page_no": 16,
+      "error": "exception"
+    },
+    {
+      "tool": "extract_page",
+      "page_no": 46,
+      "error": "exception"
+    }
+  ],
+  "tool_call_counts": {
+    "extract_page": 8,
+    "reconcile_meds": 1
+  },
+  "extracted_fields": {
+    "1": [
+      {
+        "name": "Diagnosis",
+        "value": "1) Acute Gastroenteritis with Dehydration, 2) Urinary Tract Infection",
+        "quote": "DIAGNOSIS:\n1) ACUTE GASTROENTERITIS WITH DEHYDRATION\n2) URINARY TRACT INFECTION"
+      },
+      {
+        "name": "History",
+        "value": "Multiple episodes of loose stools, 2-3 episodes of vomiting, fatigue since 3 days and fever since yesterday",
+        "quote": "HISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\nfatigue since 3 days and fever since yesterday."
+      },
+      {
+        "name": "Past History",
+        "value": "Thyroid disorder on treatment",
+        "quote": "PAST HISTORY: K/C/O Thyroid disorder on treatment."
+      },
+      {
+        "name": "Physical Examination",
+        "value": "PR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air",
+        "quote": "PHYSICAL EXAMINATION:\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98% at room air."
+      },
+      {
+        "name": "CNS",
+        "value": "Conscious Oriented",
+        "quote": "CNS-Conscious Oriented"
+      },
+      {
+        "name": "CVS",
+        "value": "S1S2(+)",
+        "quote": "CVS-S1S2(+)"
+      },
+      {
+        "name": "RS",
+        "value": "B/L NVBS(+)",
+        "quote": "RS-B/L NVBS(+)"
+      },
+      {
+        "name": "PA",
+        "value": "Soft, non tender",
+        "quote": "PA-Soft, non tender"
+      },
+      {
+        "name": "Investigations",
+        "value": "Reports Enclosed",
+        "quote": "INVESTIGATIONS:\nReports Enclosed"
+      },
+      {
+        "name": "Course in the Hospital",
+        "value": "Patient presented with complaints, admitted to ward, normal CBC, elevated serum creatinine (1.65mg/dl), low serum sodium (128.00mmol/L), urine routine showed ketone bodies(+), 10-12/hpf of pus cells, 15-20/hpf of epithelial cells, urine culture and sensitivity sent, report awaited",
+        "quote": "COURSE IN THE HOSPITAL:\nPatient presented to us with above mentioned complaints. After evaluation, she\nwas admitted to ward. Initial investigations showed normal CBC. Serum\ncreatinine (1.65mg/dl) done was elevated. Serum electrolytes done showed low\nserum sodium(128.00mmol/L). Urine routine done showed ketone bodies(+), 10-\n12/hpf of pus cells, 15-20/hpf of epithelial cells with presence of bactreia hence\nurine culture and sensitivity sent- report awaited."
+      }
+    ],
+    "2": [
+      {
+        "name": "Condition at Discharge",
+        "value": "Hemodynamically stable",
+        "quote": "CONDITION AT DISCHARGE:\nHemodynamically stable"
+      },
+      {
+        "name": "Medication 1",
+        "value": "TAB. RACIPER 40MG 1-0-0 7 DAYS (BEFORE FOOD)",
+        "quote": "1    TAB. RACIPER          40MG     1-0-0       7 DAYS\n                                              (BEFORE FOOD)"
+      },
+      {
+        "name": "Medication 2",
+        "value": "TAB. EMESET 4MG 1-1-1 3 DAYS",
+        "quote": "2    TAB. EMESET           4MG      1-1-1       3 DAYS"
+      },
+      {
+        "name": "Medication 3",
+        "value": "TAB. OFLOX TZ 1-0-1 5 DAYS",
+        "quote": "3    TAB. OFLOX TZ                  1-0-1       5 DAYS"
+      },
+      {
+        "name": "Medication 4",
+        "value": "TAB M STRONG 1-0-0 15 DAYS",
+        "quote": "4    TAB M STRONG                   1-0-0       15 DAYS"
+      },
+      {
+        "name": "Medication 5",
+        "value": "TAB. ZEDOTT 1-1-1 3 DAYS",
+        "quote": "5    TAB. ZEDOTT                    1-1-1       3 DAYS"
+      },
+      {
+        "name": "Medication 6",
+        "value": "TAB. ENTR( 1-0-1 3 DAYS",
+        "quote": "6    TAB. ENTR(                     1-0-1       3 DAYS"
+      },
+      {
+        "name": "Medication 7",
+        "value": "TAB. MEFTAL SPAS 1 TAB SOS 4 TABLETS",
+        "quote": "7    TAB. MEFTAL SPAS     1 TAB    SOS         4 TABLETS"
+      },
+      {
+        "name": "Medication 8",
+        "value": "TAB. LOPIRAMIDE 2MG 1-0-1 5 DAYS",
+        "quote": "8    TAB. LOPIRAMIDE      2MG      1-0-1       5 DAYS"
+      },
+      {
+        "name": "Follow-up Instructions",
+        "value": "Urine culture and sensitivity sent- report awaited. Review immediately in case of fever, loose stools, vomiting, fatigue. Review on 09.03.2026. CBC",
+        "quote": "FOLLOW-UP INSTRUCTIONS:\nUrine culture and sensitivity sent- report awaited.\nReview immediately in case of fever, loose stools, vomiting, fatigue.\nReview on 09.03.2026. CBC"
+      }
+    ],
+    "24": [
+      {
+        "name": "Discharge Summary",
+        "value": "Given",
+        "quote": "DISCHARGE SUMMARY Given \u2713"
+      },
+      {
+        "name": "Discharge Medication",
+        "value": "Advised by H",
+        "quote": "DISCHARGE MEDICATION Advised by H \u2713"
+      },
+      {
+        "name": "Blood Reports",
+        "value": "Given",
+        "quote": "BLOOD REPORTS Given \u2713"
+      },
+      {
+        "name": "Radiology Reports",
+        "value": "Given",
+        "quote": "RADIOLOGY REPORTS-CT/X-RAY Given \u2713"
+      },
+      {
+        "name": "USG Reports",
+        "value": "Given",
+        "quote": "USG REPORTS Given \u2713"
+      },
+      {
+        "name": "MRI Reports",
+        "value": "N/A",
+        "quote": "MRI REPORTS N/A"
+      },
+      {
+        "name": "ECG",
+        "value": "Given",
+        "quote": "ECG Given \u2713"
+      },
+      {
+        "name": "ECHO",
+        "value": "Given",
+        "quote": "ECHO Given \u2713"
+      },
+      {
+        "name": "Patient IP Bands",
+        "value": "Removed",
+        "quote": "PATIENT IP BANDS Removed \u2713"
+      },
+      {
+        "name": "IV Cannula",
+        "value": "not removed to be discharge",
+        "quote": "IV CANNULA not removed to be discharge"
+      },
+      {
+        "name": "CVP",
+        "value": "N/A",
+        "quote": "CVP N/A"
+      },
+      {
+        "name": "Oxygen",
+        "value": "N/A",
+        "quote": "OXYGEN N/A"
+      },
+      {
+        "name": "Other Reports or Forms",
+        "value": "Given",
+        "quote": "OTHER REPORTS OR FORMS Given \u2713"
+      },
+      {
+        "name": "OPD File and Old Reports",
+        "value": "Given",
+        "quote": "OPD FILE AND OLD REPORTS Given \u2713"
+      },
+      {
+        "name": "Billing Clearance",
+        "value": "clear",
+        "quote": "BILLING CLEARANCE clear \u2713"
+      },
+      {
+        "name": "ICU Chart",
+        "value": "Attached",
+        "quote": "ICU Chart Attached"
+      }
+    ],
+    "15": [
+      {
+        "name": "Weight",
+        "value": "7.6 kg",
+        "quote": "Weight: 7.6 kg"
+      },
+      {
+        "name": "Department",
+        "value": "Internal Medicine",
+        "quote": "Department: Internal Medicine"
+      },
+      {
+        "name": "Date",
+        "value": "26/8/26, 27/7/26, 28/7/26",
+        "quote": "Date 26/8/26 27/7/26 28/7/26"
+      },
+      {
+        "name": "IV Cannulization",
+        "value": "yes 18G, yes 18G, yes 18G",
+        "quote": "IV Cannulization yes 18G yes 18G yes 18G"
+      },
+      {
+        "name": "N.G. Tube Insertion",
+        "value": "yes 18G, yes 18G",
+        "quote": "N.G. Tube Insertion yes 18G yes 18G"
+      },
+      {
+        "name": "Foley's Catheterisation",
+        "value": "yes 16F, yes 16F, yes 16F",
+        "quote": "Foley's Catheterisation yes 16F yes 16F yes 16F"
+      },
+      {
+        "name": "Urine C/S.",
+        "value": "yes, yes",
+        "quote": "Urine C/S. yes yes"
+      },
+      {
+        "name": "Blood C/S.",
+        "value": "yes, yes",
+        "quote": "Blood C/S. yes yes"
+      },
+      {
+        "name": "PB Sets & Vein O Line",
+        "value": "yes (100ml), yes, yes, yes",
+        "quote": "PB Sets & Vein O Line yes (100ml) yes yes yes"
+      },
+      {
+        "name": "Oxygen",
+        "value": "yes",
+        "quote": "Oxygen yes"
+      },
+      {
+        "name": "Bone marrow",
+        "value": "yes",
+        "quote": "Bone marrow yes"
+      }
+    ],
+    "23": [
+      {
+        "name": "Known Drug Allergies",
+        "value": "9/12/23",
+        "quote": "Known Drug Allergies 9/12/23"
+      },
+      {
+        "name": "12PM Observation",
+        "value": "Patient file send to discharge summary & billing",
+        "quote": "12PM Patient file send to discharge summary & billing"
+      },
+      {
+        "name": "2PM Observation",
+        "value": "file received to summary & billing, advise medications explained, results educations given, opd file prepared summary all original reports send to patient attend",
+        "quote": "2PM - file received to summary & billing - advise medications explained - results educations given - opd file prepared summary all original reports send to patient attend"
+      },
+      {
+        "name": "3PM Observation",
+        "value": "op board announced, no comments not required, re discharge because medications advised, billing clearance & clearance ship received",
+        "quote": "3PM - op board announced - no comments not required - re discharge because medications advised - billing clearance & clearance ship received"
+      },
+      {
+        "name": "4PM Observation",
+        "value": "patient got discharge",
+        "quote": "4PM - patient got discharge."
+      }
+    ]
+  },
+  "done": true
+}
