@@ -108,6 +108,34 @@ def test_same_facts_written_differently_stay_sourced(value, quotes):
     assert (out.status, flags) == (FieldStatus.SOURCED, [])
 
 
+def test_pending_value_is_checked_like_a_sourced_one():
+    def verify(value, *citations):
+        f = Field(value=value, status=FieldStatus.PENDING, citations=list(citations))
+        verified, flags = provenance.verify_draft({"s": f}, ocr_lookup=lookup)
+        return verified["s"], [f.reason for f in flags]
+
+    # An uncited value is withheld; the field still says that a result is awaited.
+    out, reasons = verify("Sepsis")
+    assert (out.value, out.status, reasons) == (None, FieldStatus.PENDING, ["no_citation"])
+    # A real quote that does not state the value.
+    out, reasons = verify("Sepsis", Citation(1, "DIAGNOSIS"))
+    assert (out.value, reasons) == ("Sepsis", ["value_not_supported"])
+    # A supported value, and a pending field without one, pass untouched.
+    assert verify("Serum sodium", Citation(1, "Serum sodium"))[1] == []
+    assert verify(None)[1] == []
+
+
+def test_conflict_side_without_support_is_flagged_and_kept():
+    fld = provenance.build_conflict_field([
+        ("128 mmol/L", 1, "Serum sodium (128 mmol/L)"),
+        ("138 mmol/L", 1, "Serum sodium (128 mmol/L)"),
+    ])
+    verified, flags = provenance.verify_draft({"s": fld}, ocr_lookup=lookup)
+    assert len(verified["s"].conflict_set) == 2  # the clinician still sees both
+    assert [f.reason for f in flags] == ["value_not_supported"]
+    assert "'138 mmol/L'" in flags[0].detail
+
+
 def test_dose_of_one_drug_does_not_vouch_for_another():
     page = {1: "TAB AAA 5MG 1-0-0\nTAB BBB 40MG 0-0-1"}
     quotes = [Citation(1, "TAB AAA 5MG 1-0-0"), Citation(1, "TAB BBB 40MG 0-0-1")]

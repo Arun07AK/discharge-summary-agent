@@ -6,7 +6,7 @@ auto-finalized document. Built from scratch (no agent framework) for the Dscribe
 take-home.
 
 > The single most important property: **the no-fabrication check is code, not a prompt wish.**
-> Every `sourced` value is compared, deterministically, with the text of the page it cites. If
+> Every value the draft prints is compared, deterministically, with the text of the page it cites. If
 > its quote is not on that page, the value is dropped and flagged. If the quote is real but does
 > not state every number and word of the value, the value is marked `pending` and flagged, never
 > asserted. The check compares text, not meaning (limits below).
@@ -88,7 +88,9 @@ Before any draft is emitted, a deterministic pass (no LLM involved) runs over th
    only by a low-legibility span is kept but softened to `pending` (`low_confidence_source`) —
    readable enough to note, never confident enough to assert.
 4. **Pending / missing honesty.** Awaited labs and absent notes are rendered explicitly as
-   pending/missing with a flag, never back-filled with a plausible value.
+   pending/missing with a flag, never back-filled with a plausible value. If a `pending` field
+   does print a value, rules 1 and 2 apply to it too. Both sides of a `conflict` are checked
+   against rule 2; an unsupported side is flagged and kept, so the conflict stays visible.
 
 The agent's `emit_draft` is **gated**: if verification fails, the failure is injected back as an
 observation and the loop re-plans. Even at the hard step cap, the finalizer strips anything
@@ -212,7 +214,7 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
 src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
             verification, summary, trace, cli, llm
 learning/   simulated_reviewer, reward, memory, eval_harness
-tests/      provenance · tool_failure · loop_cap · part2   (52 tests, no API key needed)
+tests/      provenance · tool_failure · loop_cap · part2   (54 tests, no API key needed)
 outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
 ```
 

@@ -5,7 +5,9 @@ deterministic, testable invariant. It does NOT call the LLM. Given a Field and
 the cached OCR text of the cited page, it answers one question: *is this value
 actually supported by what the document says?*
 
-Rules enforced here:
+Rules enforced here, for every value the draft prints. A `pending` field that
+prints a value is checked like a `sourced` one but stays `pending`. Both sides of
+a `conflict` are checked against rule 2 and always kept.
   1. A `sourced` field must have >=1 citation whose verbatim `quote` fuzzily
      appears in the cited page's OCR text. Otherwise -> downgraded to `missing`
      (the value is dropped, not shown) and flagged `unverifiable_claim`.
@@ -88,9 +90,10 @@ OcrLookup = Callable[[int], Optional[str]]
 
 
 # Words that carry no fact of their own.
-_FILLER_WORDS = frozenset(
-    "a an the and or of in on at to for with by from is was were be as per since".split()
-)
+_FILLER_WORDS = frozenset({
+    "a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "for", "with",
+    "by", "from", "is", "was", "were", "be", "as", "per", "since",
+})
 # A number, or a group such as 1-0-1, 130/80 or 09.03.2026 that means one thing.
 _NUMBER_GROUP_RE = re.compile(r"\d+(?:\.\d+)*(?:\s*[-/:]\s*\d+(?:\.\d+)*)*")
 _LIST_NUMBER_RE = re.compile(r"^\s*\d{1,2}[.)]\s+")
@@ -144,29 +147,24 @@ def verify_field(
     """Verify a single field. Returns (possibly-downgraded field, ok).
 
     `ok` is False when the field claimed to be sourced but could not be
-    verified — the caller raises a flag in that case. Honestly missing/pending/
-    conflict fields are left as-is and return ok=True (nothing to fabricate).
+    verified — the caller raises a flag in that case. Fields that print no
+    value (missing, pending without one, conflict) return ok=True.
     """
-    # Non-sourced statuses make no factual claim that could be fabricated.
-    if fld.status != FieldStatus.SOURCED:
+    pending = fld.status == FieldStatus.PENDING
+    if fld.status != FieldStatus.SOURCED and not (pending and fld.value):
         return fld, True
+    withheld = FieldStatus.PENDING if pending else FieldStatus.MISSING
 
-    # A sourced claim needs at least one citation.
+    # A printed value needs at least one citation.
     if not fld.citations:
-        return (
-            Field(value=None, status=FieldStatus.MISSING, reason="no_citation"),
-            False,
-        )
+        return Field(value=None, status=withheld, reason="no_citation"), False
 
     # At least one citation's quote must be supported by that page's OCR.
     supported = any(
         quote_supported(c.quote, ocr_lookup(c.page_no)) for c in fld.citations
     )
     if not supported:
-        return (
-            Field(value=None, status=FieldStatus.MISSING, reason="unverifiable_claim"),
-            False,
-        )
+        return Field(value=None, status=withheld, reason="unverifiable_claim"), False
 
     # The quote is real but does not say everything the value says. That can be
     # an invented detail, or a correct value whose quote was cut short, so keep
@@ -176,7 +174,7 @@ def verify_field(
 
     # Verified — but if the only support is low-legibility handwriting, we
     # keep the value but soften the status: noted, not asserted.
-    if legibility == Legibility.LOW:
+    if legibility == Legibility.LOW and not pending:
         downgraded = Field(
             value=fld.value,
             status=FieldStatus.PENDING,
@@ -211,6 +209,20 @@ def verify_draft(
                 leg = Legibility.MEDIUM
         out, ok = verify_field(fld, name, ocr_lookup, legibility=leg)
         verified[name] = out
+        for e in out.conflict_set if out.status == FieldStatus.CONFLICT else []:
+            parts = unsupported_parts(e.value, [Citation(e.page_no, e.quote)], ocr_lookup)
+            if parts:
+                flags.append(
+                    Flag(
+                        section=name,
+                        reason="value_not_supported",
+                        detail=(
+                            f"Conflicting value '{e.value}' for {name}: page {e.page_no} does not "
+                            f"support {', '.join(parts)}. Confirm against the original."
+                        ),
+                        severity="review",
+                    )
+                )
         if not ok:
             flags.append(
                 Flag(
