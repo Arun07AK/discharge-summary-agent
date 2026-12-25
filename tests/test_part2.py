@@ -46,7 +46,8 @@ def test_format_draft_is_factually_invariant_to_hints():
     case = eh._CASES[0]
     no_hints = eh.format_draft(case, [])
     all_hints = eh.format_draft(case, reviewer.hidden_policy_hints())
-    # Same set of underlying facts regardless of formatting hints.
-    assert eh._count_facts(case) == eh._count_facts(case)
-    # A specific fact present with and without hints (wording differs, fact same).
-    assert "thyroid" in (no_hints["secondary_diagnoses"] + all_hints["secondary_diagnoses"]).lower()
+    # Every fact is still there with and without hints (abbreviations may be expanded).
+    for name, payload in case.items():
+        for fact in payload.get("facts", []) + payload.get("bullets", []):
+            assert fact in no_hints[name]
+            assert reviewer._expand_abbreviations(fact).lower() in all_hints[name].lower()
