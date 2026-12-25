@@ -120,13 +120,15 @@ faults live for the demo.
 A `reconcile_meds` **gate** also blocks `emit_draft` until admission/discharge meds have been
 reconciled; if the agent tries to finish without it, the loop performs the reconciliation as a
 backstop and flags unexplained changes (the system enforces the safety *step*; it never invents
-clinical content).
+clinical content). In the same way, if the agent never looked up drug interactions, the loop checks
+the final discharge list and escalates what it finds.
 
 ### Control & observability (Hard reqs #9, #10)
 Hard `MAX_STEPS` cap **plus** stall detection (a hash of the progress-bearing state; N no-delta
 steps → graceful early finalize with a `stalled` flag). The JSONL trace (`src/trace.py`) records
 `reasoning → action → inputs → expected_signal → result → next_decision` per step, plus gate
-events (`verified`, `verification_failed`, `stalled`, `step_cap`, `forced_reconciliation`).
+events (`verified`, `verification_failed`, `stalled`, `step_cap`, `forced_reconciliation`,
+`forced_interaction_check`).
 
 ### Result on the provided patient (patient 2, 71-page scanned record)
 A clean run produced a verified draft in 21 steps: **9 sourced / 1 pending / 2 missing / 1 flag.**
@@ -139,7 +141,8 @@ before finalizing."* See `outputs/patient2/draft.md` and `outputs/patient2/trace
 
 The shipped drafts were made before the value-against-quote check existed. On the same evidence it
 would mark two of these nine sourced fields (`hospital_course`, `follow_up_instructions`) as
-pending and flag them.
+pending and flag them. The agent also never looked up interactions in either shipped run; the
+backstop would now escalate one moderate interaction in this discharge list.
 
 > **Note on the data:** the 71 pages span what appear to be multiple admissions / problem lists
 > (acute gastroenteritis + UTI on the typed discharge pages; DKA and uncontrolled T2DM /
@@ -214,7 +217,7 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
 src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
             verification, summary, trace, cli, llm
 learning/   simulated_reviewer, reward, memory, eval_harness
-tests/      provenance · tool_failure · loop_cap · part2   (54 tests, no API key needed)
+tests/      provenance · tool_failure · loop_cap · part2   (56 tests, no API key needed)
 outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
 ```
 
