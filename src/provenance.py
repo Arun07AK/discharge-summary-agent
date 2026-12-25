@@ -18,8 +18,8 @@ a `conflict` are checked against rule 2 and always kept.
   3. A field supported only by a `low`-legibility (handwriting) page is
      downgraded to `pending` + `low_confidence_source` — readable enough to note,
      not confident enough to assert.
-  4. Two materially different values for the same field => `conflict`; both are
-     kept in conflict_set, the value is left null. We never pick one.
+  4. When the agent records a `conflict`, both values are kept in conflict_set and
+     we never pick one. Nothing here looks for conflicts between pages by itself.
 """
 
 from __future__ import annotations
@@ -293,7 +293,10 @@ def values_conflict(a: str, b: str) -> bool:
 
 def build_conflict_field(entries: list[tuple[str, int, str]]) -> Field:
     """Given (value, page_no, quote) candidates, return a CONFLICT field if they
-    materially disagree, else a single SOURCED field. Never picks arbitrarily."""
+    materially disagree, else a single SOURCED field. Never picks arbitrarily.
+
+    The agent does not use this. values_conflict looks only at the first number of
+    each value, so 09.03.2026 and 09.04.2026 count as equal; fix that first."""
     distinct: list[tuple[str, int, str]] = []
     for value, page_no, quote in entries:
         if not any(not values_conflict(value, d[0]) for d in distinct):

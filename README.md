@@ -103,11 +103,17 @@ search** the progress/course notes for a documented reason (`ask_open_question` 
 if none is found does it `flag_for_review` with reason `med_no_documented_reason`. "No reason"
 is a *searched conclusion*, not the absence of a look.
 
-### Conflicts (`provenance.build_conflict_field`)
-When two pages give materially different values for the same field (exact-normalized-equal →
-merge; numeric within 2% tolerance → merge; else → conflict), the field becomes `status:
-conflict`, both values are kept in `conflict_set` with their page quotes, and it's flagged. **The
-agent never picks one.**
+### Conflicts
+Finding a conflict is the agent's job. Its instructions tell it to check other notes before it
+trusts a diagnosis or a date, and to record two different values as `status: conflict` with both
+in `conflict_set`. The draft then prints both with their page quotes and asks the clinician to
+resolve them. **The agent is told never to pick one.** No code compares pages on its own, so a
+conflict the agent does not notice is not reported.
+
+`provenance.build_conflict_field` compares values by rule (equal text, or numbers within 2%, count
+as the same). It has tests, but the agent does not use it. It looks only at the first number of
+each value, so it would treat 09.03.2026 and 09.04.2026, or two drugs of the same strength, as the
+same and hide a real conflict. That has to be fixed before it is connected.
 
 ### Failure handling (`src/tools.py`, Hard req #8)
 Every tool returns a `ToolResult { ok, data, error_kind, partial, attempts }` and never raises
@@ -147,9 +153,8 @@ backstop would now escalate one moderate interaction in this discharge list.
 > **Note on the data:** the 71 pages span what appear to be multiple admissions / problem lists
 > (acute gastroenteritis + UTI on the typed discharge pages; DKA and uncontrolled T2DM /
 > pyelonephritis in later admission and consultation notes). This is exactly the kind of
-> cross-note disagreement the conflict machinery (`provenance.build_conflict_field`, unit-tested)
-> is built for; surfacing every such conflict from low-legibility handwriting is the main
-> "with more time" item below.
+> cross-note disagreement that should become a `conflict`. Surfacing every such conflict by rule,
+> also from low-legibility handwriting, is still to do (see "with more time" below).
 
 ---
 
@@ -224,7 +229,8 @@ after one example. Its writer used the reviewer's own abbreviation list, so it c
 - Replace the regex hint-distiller with an LLM-based but **schema-constrained** corrector that
   still cannot emit clinical tokens, and add best-of-N draft selection ranked by the reward fn.
 - A relevance-weighted correction memory (embeddings) instead of frequency counts.
-- Tighter numeric/date conflict typing (units-aware) and an explicit lab-trend extractor.
+- A rule-based conflict check between pages that understands dates, units and drug names (the
+  current one is not safe to connect, see "Conflicts"), and an explicit lab-trend extractor.
 
 ## Repo layout
 ```
