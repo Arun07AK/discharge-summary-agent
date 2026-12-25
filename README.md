@@ -169,24 +169,36 @@ wording and never medicine.
 - **Reward** (`learning/reward.py`): three metrics reported *together* so the loop can't be gamed
   — `section_match_rate` ↑, `mean_edit_distance` ↓, and the anti-gaming counter-metric
   `fact_retention` (a vaguer/shorter draft would lower edit distance but *drop facts*, which this
-  catches), plus a `fabrication_failures` safety invariant.
+  catches by counting each case's facts in the draft).
 - **Memory** (`learning/memory.py`): distills fact-free hints from edit deltas and injects the
-  most frequent into future prompts.
-- **Held-out eval** (`learning/eval_harness.py`): trains memory on a train split and reports every
-  number on a never-trained-on test split.
+  most frequent into future prompts. It knows three kinds of edit in advance: writing out an
+  abbreviation, turning bullets into prose, and adding a closing line. Which of them the doctor
+  makes, what each abbreviation stands for and how the line is worded come only from the edits.
+  An expansion must contain the letters of its abbreviation in order, so a corrected diagnosis is
+  not learned as another word for the old one.
+- **Held-out eval** (`learning/eval_harness.py`): trains memory on three cases and reports every
+  number on three others. The drafts are written by a small rule-based writer, not by GPT-4o, and
+  the writer has only the learned hints.
 
 ### Result (held-out test set)
 
-| | Section match rate ↑ | Mean edit distance ↓ | Fact retention | Fabrication failures |
-|---|---|---|---|---|
-| **Before (cold start)** | 0.07 | 0.60 | 8 | 0 |
-| **After (3 examples)** | **1.00** | **0.00** | **8** | **0** |
+| | Section match rate ↑ | Mean edit distance ↓ | Fact retention |
+|---|---|---|---|
+| **Before (cold start)** | 0.07 | 0.60 | 8 |
+| **After 1 example** | 0.80 | 0.07 | 8 |
+| **After 2 examples** | **1.00** | **0.00** | **8** |
+| **After 3 examples** | 1.00 | 0.00 | 8 |
 
 ![improvement curve](outputs/part2/curve.png)
 
-Edit burden collapses as corrections accumulate while **fact retention stays flat and fabrication
-failures stay at zero** — the gain is real, not the agent getting vaguer. The loop independently
-re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
+Edit burden falls as corrections accumulate while **fact retention stays flat**, so the gain does
+not come from vaguer drafts.
+
+Read the 1.00 with care: every abbreviation in the three held-out cases also occurs in the first
+two training cases. With one new abbreviation in each held-out case the score stops at 0.80,
+because the writer cannot know a term no doctor has written out for it. This shows that the loop
+repeats what it was shown, not that it generalizes. (An earlier version of this table reached 1.00
+after one example. Its writer used the reviewer's own abbreviation list, so it could not miss.)
 
 ### Limitations (honest)
 - **Cold start:** memory is empty on the first patient → no benefit until edits accumulate.
@@ -194,6 +206,8 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
   real patient, a small synthetic population manufactured to exercise the loop. The 4th hidden
   rule (whitespace normalization) is below our delta-detector, so it is never learned — a real
   example of incomplete signal recovery.
+- **Fabrications are not measured here.** `scores.jsonl` has a `fabrication_failures` column that
+  this offline run always writes as 0.
 - **Metric gaming** is the central risk the brief warns about; we defend against it with the
   `fact_retention` counter-metric and by *constructing the agent's drafting so facts are
   invariant to formatting hints* — but in a full LLM-drafting loop this must be enforced by the
@@ -217,7 +231,7 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
 src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
             verification, summary, trace, cli, llm
 learning/   simulated_reviewer, reward, memory, eval_harness
-tests/      provenance · tool_failure · loop_cap · part2   (57 tests, no API key needed)
+tests/      provenance · tool_failure · loop_cap · part2   (61 tests, no API key needed)
 outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
 ```
 

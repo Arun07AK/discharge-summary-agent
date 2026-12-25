@@ -8,12 +8,12 @@ Design constraints addressed:
   * Honest agent model: a draft is produced by `format_draft`, which formats raw
     (factual) section content. WITHOUT learned hints it emits the messy style
     (abbreviations, bullet fragments, no safety-net). With injected hints it
-    applies exactly those formatting corrections — and NOTHING else. The raw
-    facts are identical either way, so fact_retention is constant by
-    construction (see the assertion in `run`). That is the point: learning
-    changes wording, never medicine.
+    applies exactly those formatting corrections — and NOTHING else. It never
+    sees the reviewer's rules or word list: it can only write out an abbreviation
+    that a doctor wrote out in a training case, in the doctor's words.
   * Anti-gaming: we report section_match_rate AND mean_edit_distance AND
-    fact_retention AND fabrication_failures together (reward.py).
+    fact_retention together (reward.py). fact_retention is counted in each draft.
+    fabrication_failures is not measured here; it is always written as 0.
 
 Run:  python -m learning.eval_harness
 Outputs: outputs/part2/curve.png  and  outputs/part2/scores.jsonl
@@ -29,7 +29,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from learning import simulated_reviewer as reviewer
-from learning.memory import CorrectionMemory
+from learning.memory import CorrectionMemory, learned_closing_line, learned_expansions
 from learning.reward import score, Scorecard
 
 OUT = Path(__file__).resolve().parent.parent / "outputs" / "part2"
@@ -85,12 +85,15 @@ _CASES: list[dict[str, dict]] = [
 ]
 
 
-def _count_facts(case: dict) -> int:
-    """Number of atomic clinical facts in a case — our fact_retention proxy."""
-    n = 0
-    for payload in case.values():
-        n += len(payload.get("facts", [])) + len(payload.get("bullets", []))
-    return n
+def _count_facts(case: dict, draft: dict[str, str]) -> int:
+    """Number of the case's facts that the draft still states — our fact_retention.
+    A fact counts whether its abbreviations are written out or not."""
+    spell_out = reviewer._expand_abbreviations
+    return sum(
+        spell_out(fact).lower() in spell_out(draft[name]).lower()
+        for name, payload in case.items()
+        for fact in payload.get("facts", []) + payload.get("bullets", [])
+    )
 
 
 def format_draft(case: dict, hints: list[str]) -> dict[str, str]:
@@ -100,28 +103,30 @@ def format_draft(case: dict, hints: list[str]) -> dict[str, str]:
     exactly one formatting behavior. Crucially, the FACTS rendered are identical
     regardless of hints — only their presentation changes.
     """
-    expand = any("abbreviations" in h for h in hints)
+    expansions = learned_expansions(hints)
+    closing_line = learned_closing_line(hints)
     prose = any("prose" in h for h in hints)
-    safety = any("safety-netting" in h for h in hints)
+
+    def write(item: str) -> str:
+        # Longest first, so that K/C/O is not read as C/O.
+        for short, full in sorted(expansions.items(), key=lambda pair: -len(pair[0])):
+            item = re.sub(rf"\b{re.escape(short)}\b", full.replace("\\", r"\\"), item)
+        return item
 
     out: dict[str, str] = {}
     for name, payload in case.items():
         if "bullets" in payload:
-            items = payload["bullets"]
+            items = [write(s) for s in payload["bullets"]]
             if prose:
                 text = " ".join((s[0].upper() + s[1:] + ("" if s.endswith(".") else ".")) for s in items)
             else:
                 text = "\n".join(f"- {s}" for s in items)
         else:
-            text = "; ".join(payload["facts"])
+            text = "; ".join(write(s) for s in payload["facts"])
 
-        if name == "follow_up_instructions" and safety:
-            if "return if symptoms worsen" not in text.lower():
-                text = text.rstrip(". ") + ". Patient advised to return if symptoms worsen."
-
-        if expand:
-            text = reviewer._expand_abbreviations(text)
-        out[name] = reviewer._trim_whitespace(text)
+        if name == "follow_up_instructions" and closing_line and closing_line.lower() not in text.lower():
+            text = text.rstrip(". ") + ". " + closing_line
+        out[name] = text
     return out
 
 
@@ -132,7 +137,7 @@ def evaluate_on(cases: list[dict], hints: list[str]) -> Scorecard:
     for case in cases:
         draft = format_draft(case, hints)
         edited = reviewer.review(draft)  # hidden policy applied to OUR draft
-        sc = score(draft, edited, fact_retention=_count_facts(case))
+        sc = score(draft, edited, fact_retention=_count_facts(case, draft))
         match_rates.append(sc.section_match_rate)
         edit_dists.append(sc.mean_edit_distance)
         facts.append(sc.fact_retention)
@@ -141,7 +146,7 @@ def evaluate_on(cases: list[dict], hints: list[str]) -> Scorecard:
         section_match_rate=sum(match_rates) / n,
         mean_edit_distance=sum(edit_dists) / n,
         fact_retention=sum(facts) // n,
-        fabrication_failures=0,  # learning never adds facts -> stays 0 by design
+        fabrication_failures=0,  # not measured by this offline run
         n_sections=len(cases[0]) if cases else 0,
     )
 

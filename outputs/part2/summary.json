@@ -18,8 +18,16 @@
   },
   "discovered_hints": [
     "Expand clinical abbreviations to full terms (e.g. HTN -> Hypertension).",
+    "Write \"AGE\" as \"Acute Gastroenteritis\".",
+    "Write \"UTI\" as \"Urinary Tract Infection\".",
+    "Write \"K/C/O\" as \"known case of\".",
+    "Write \"IV\" as \"intravenous\".",
     "Write the hospital course as prose sentences, not bullet fragments.",
-    "End follow-up instructions with a safety-netting line."
+    "End follow-up instructions with a safety-netting line.",
+    "End follow-up instructions with: \"Patient advised to return if symptoms worsen.\"",
+    "Write \"NKDA\" as \"No Known Drug Allergies\".",
+    "Write \"HTN\" as \"Hypertension\".",
+    "Write \"DM\" as \"Diabetes Mellitus\"."
   ],
   "hidden_policy": [
     "Expand clinical abbreviations to full terms (e.g. HTN -> Hypertension).",
