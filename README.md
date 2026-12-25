@@ -5,10 +5,11 @@ An **agentic AI** that reads a patient's messy, image-only source-note PDFs and 
 auto-finalized document. Built from scratch (no agent framework) for the Dscribe / Unriddle
 take-home.
 
-> The single most important property: **the no-fabrication guarantee is a verifiable code
-> invariant, not a prompt wish.** Every value the agent emits is checked, deterministically,
-> against the verbatim text of the page it cites. Anything it cannot substantiate is dropped
-> and flagged.
+> The single most important property: **the no-fabrication check is code, not a prompt wish.**
+> Every `sourced` value is compared, deterministically, with the text of the page it cites. If
+> its quote is not on that page, the value is dropped and flagged. If the quote is real but does
+> not state every number and word of the value, the value is marked `pending` and flagged, never
+> asserted. The check compares text, not meaning (limits below).
 
 ---
 
@@ -75,10 +76,18 @@ Before any draft is emitted, a deterministic pass (no LLM involved) runs over th
    value is **deleted** (status → `missing`, reason `unverifiable_claim`) and flagged. A
    citation that merely *exists* is not enough; the quote must actually be on the page. This is
    the line that turns "don't hallucinate" into a checkable property.
-2. **Legibility downgrade.** Handwritten pages self-report `legibility: low`. A value supported
+2. **Value against quote.** Every number and word of the value must also be in that quote and on
+   the page. A dose, date or schedule such as `1-0-1` counts as one number and must match
+   exactly; in a medication list one quote has to cover each line. If something is missing, the
+   value stays visible but becomes `pending` (`value_not_supported`) and the flag names what is
+   missing. It is not dropped because, on the two shipped drafts, 5 of the 20 printed values fail
+   this check and 4 of those 5 are right or nearly right: their quotes were cut short. The check
+   does not understand meaning: it misses a dropped "no", doses swapped within one line, and a
+   true quote filed under the wrong section.
+3. **Legibility downgrade.** Handwritten pages self-report `legibility: low`. A value supported
    only by a low-legibility span is kept but softened to `pending` (`low_confidence_source`) —
    readable enough to note, never confident enough to assert.
-3. **Pending / missing honesty.** Awaited labs and absent notes are rendered explicitly as
+4. **Pending / missing honesty.** Awaited labs and absent notes are rendered explicitly as
    pending/missing with a flag, never back-filled with a plausible value.
 
 The agent's `emit_draft` is **gated**: if verification fails, the failure is injected back as an
@@ -125,6 +134,10 @@ Every sourced field carries a verbatim citation that passed the quote-verificati
 medication-reconciliation gate fired at emit time, surfacing a top-of-draft flag:
 *"Medication changes between admission and discharge … with no documented reason found … reconcile
 before finalizing."* See `outputs/patient2/draft.md` and `outputs/patient2/trace.jsonl`.
+
+The shipped drafts were made before the value-against-quote check existed. On the same evidence it
+would mark two of these nine sourced fields (`hospital_course`, `follow_up_instructions`) as
+pending and flag them.
 
 > **Note on the data:** the 71 pages span what appear to be multiple admissions / problem lists
 > (acute gastroenteritis + UTI on the typed discharge pages; DKA and uncontrolled T2DM /
@@ -199,16 +212,18 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
 src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
             verification, summary, trace, cli, llm
 learning/   simulated_reviewer, reward, memory, eval_harness
-tests/      provenance · tool_failure · loop_cap · part2   (40 tests, no API key needed)
+tests/      provenance · tool_failure · loop_cap · part2   (52 tests, no API key needed)
 outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
 ```
 
 ## Robustness demo (recorded in `outputs/patient2_chaos/`)
 Running with `--chaos 0.6` (60% of tool attempts fault-injected) on the same patient: the agent
 **recovered from 4 transient failures via retry** ("extract_page(p1) succeeded after 3 attempts")
-and **handled 3 hard failures** (all retries exhausted) by reading other pages instead — yet still
-produced the *same* verified draft (9 sourced / 1 pending / 2 missing). No section ever flipped to
-a fabricated value because of a failed call. See `trace.jsonl` events `tool_recovered` and the
+and **handled 3 hard failures** (all retries exhausted) by reading other pages instead, and ended
+with the same counts (9 sourced / 1 pending / 2 missing). The content is not the same, though:
+`demographics` is missing, `allergies` holds a date, and `discharge_date` cites a line that does
+not state the date. The value-against-quote check now flags the last one; the date under
+`allergies` still passes, because its quote does contain it. See `trace.jsonl` events `tool_recovered` and the
 `"ok": false` results the agent routed around.
 
 ## 3–5 minute video demo — suggested script
@@ -219,9 +234,10 @@ a fabricated value because of a failed call. See `trace.jsonl` events `tool_reco
    extract → record → reconcile. Open `draft.md`: point at the **top-of-draft med-change flag**
    and at `admission_date`/`discharge_date` marked **missing** — "it refused to guess a date."
 3. **(2:00) The guardrail.** Open `provenance.py` `quote_supported`; show `test_provenance.py`'s
-   `test_fabricated_field_is_downgraded_to_missing` passing — "no-fabrication is a code invariant."
+   `test_fabricated_field_is_downgraded_to_missing` and
+   `test_value_its_quote_does_not_state_is_flagged` passing — "the check is code, not a prompt."
 4. **(2:45) Failure recovery.** Show `outputs/patient2_chaos/trace.jsonl`: `tool_recovered` after
-   3 attempts, and a hard failure the agent routed around — same safe draft.
+   3 attempts, and a hard failure the agent routed around.
 5. **(3:30) Part 2.** `python -m learning.eval_harness`; show `curve.png`: edit burden 0.60 → 0.00
    while **fact-retention stays flat at 8** — "the gain is real, not the agent getting vaguer."
 

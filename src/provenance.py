@@ -9,16 +9,21 @@ Rules enforced here:
   1. A `sourced` field must have >=1 citation whose verbatim `quote` fuzzily
      appears in the cited page's OCR text. Otherwise -> downgraded to `missing`
      (the value is dropped, not shown) and flagged `unverifiable_claim`.
-  2. A field supported only by a `low`-legibility (handwriting) page is
+  2. Every number and word of the value must be in that quote and on the page.
+     If some are not, the value is kept but downgraded to `pending` +
+     `value_not_supported`, and the flag names them. This compares text, not
+     meaning: it does not see a missing "no", or doses swapped within one line.
+  3. A field supported only by a `low`-legibility (handwriting) page is
      downgraded to `pending` + `low_confidence_source` — readable enough to note,
      not confident enough to assert.
-  3. Two materially different values for the same field => `conflict`; both are
+  4. Two materially different values for the same field => `conflict`; both are
      kept in conflict_set, the value is left null. We never pick one.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from typing import Callable, Optional
 
 from . import config
@@ -30,6 +35,9 @@ from .schema import (
     Flag,
     Legibility,
 )
+
+# Flags that ask for a second look but do not stop the draft.
+SOFT_REASONS = frozenset({"low_confidence_source", "value_not_supported"})
 
 # Fuzzy matcher: rapidfuzz if available, else stdlib difflib (no hard dep).
 try:
@@ -79,6 +87,54 @@ def quote_supported(quote: str, ocr_text: Optional[str]) -> bool:
 OcrLookup = Callable[[int], Optional[str]]
 
 
+# Words that carry no fact of their own.
+_FILLER_WORDS = frozenset(
+    "a an the and or of in on at to for with by from is was were be as per since".split()
+)
+# A number, or a group such as 1-0-1, 130/80 or 09.03.2026 that means one thing.
+_NUMBER_GROUP_RE = re.compile(r"\d+(?:\.\d+)*(?:\s*[-/:]\s*\d+(?:\.\d+)*)*")
+_LIST_NUMBER_RE = re.compile(r"^\s*\d{1,2}[.)]\s+")
+
+
+def _number_key(group: str) -> tuple[float, ...]:
+    """Compare numbers by value: 4.0 equals 4, and 09-03-26 equals 9/3/26."""
+    key: list[float] = []
+    for part in re.split(r"\s*[-/:]\s*", group):
+        key += map(float, part.split(".") if part.count(".") > 1 else [part])
+    return tuple(key)
+
+
+def _facts(text: str) -> dict[object, str]:
+    """The numbers and words a text states, each mapped to how it is written."""
+    text = re.sub(r"[\u2010-\u2015]", "-", text.lower())
+    facts: dict[object, str] = {_number_key(g): g for g in _NUMBER_GROUP_RE.findall(text)}
+    words = re.findall(r"[^\W\d_]+", _NUMBER_GROUP_RE.sub(" ", text))
+    facts.update((w, w) for w in words if w not in _FILLER_WORDS)
+    return facts
+
+
+def unsupported_parts(value: str, citations: list[Citation], ocr_lookup: OcrLookup) -> list[str]:
+    """Return the numbers and words of `value` that its quotes do not state.
+
+    A quote only counts for what is also on its page. In a value of several
+    lines (a medication list), one quote has to cover each line, so the dose of
+    one drug cannot vouch for another.
+    """
+    quotes = []
+    for c in citations:
+        page = ocr_lookup(c.page_no) or ""
+        if quote_supported(c.quote, page):
+            quotes.append(_facts(c.quote).keys() & _facts(page).keys())
+    lines = [_facts(_LIST_NUMBER_RE.sub("", ln)) for ln in value.splitlines() if ln.strip()]
+    if len(lines) == 1:
+        quotes = [set().union(*quotes)]
+    missing: dict[object, str] = {}
+    for line in lines:
+        gaps = min(([k for k in line if k not in q] for q in quotes), key=len, default=[*line])
+        missing.update((k, line[k]) for k in gaps)
+    return list(missing.values())
+
+
 def verify_field(
     fld: Field,
     section: str,
@@ -111,6 +167,12 @@ def verify_field(
             Field(value=None, status=FieldStatus.MISSING, reason="unverifiable_claim"),
             False,
         )
+
+    # The quote is real but does not say everything the value says. That can be
+    # an invented detail, or a correct value whose quote was cut short, so keep
+    # it visible, do not assert it, and let the clinician decide.
+    if unsupported_parts(str(fld.value or ""), fld.citations, ocr_lookup):
+        return replace(fld, status=FieldStatus.PENDING, reason="value_not_supported"), True
 
     # Verified — but if the only support is low-legibility handwriting, we
     # keep the value but soften the status: noted, not asserted.
@@ -157,6 +219,19 @@ def verify_draft(
                     detail=(
                         f"Agent asserted '{fld.value}' for {name} but no cited page "
                         f"supports it; value withheld pending clinician review."
+                    ),
+                    severity="review",
+                )
+            )
+        elif out.status == FieldStatus.PENDING and out.reason == "value_not_supported":
+            parts = unsupported_parts(str(out.value), out.citations, ocr_lookup)
+            flags.append(
+                Flag(
+                    section=name,
+                    reason="value_not_supported",
+                    detail=(
+                        f"The source quote of '{out.value}' for {name} does not support: "
+                        f"{', '.join(parts)}. Confirm against the original."
                     ),
                     severity="review",
                 )

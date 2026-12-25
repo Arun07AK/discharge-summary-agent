@@ -346,7 +346,7 @@ class DischargeAgent:
                              f"{len(new_flags)} field(s) unverifiable; re-planning instead of finalizing.")
             return {"passed": False, "issues": [f.to_dict() for f in new_flags]}, \
                 "fix or downgrade unverifiable fields, then emit again"
-        # passed (or only soft low-confidence flags)
+        # passed (or only soft flags, see provenance.SOFT_REASONS)
         for f in new_flags:
             if f not in state.flags:
                 state.flags.append(f)

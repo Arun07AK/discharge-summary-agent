@@ -43,9 +43,7 @@ def verify_emit(state: AgentState) -> tuple[dict[str, Field], list[Flag], bool]:
         ocr_lookup=_ocr_lookup_for(state.patient_id),
         legibility_lookup=_legibility_lookup_for(state),
     )
-    passed = len(flags) == 0 or all(
-        f.reason == "low_confidence_source" for f in flags
-    )
+    passed = all(f.reason in provenance.SOFT_REASONS for f in flags)
     return verified, flags, passed
 
 

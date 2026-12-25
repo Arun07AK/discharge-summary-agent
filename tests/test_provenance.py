@@ -7,6 +7,8 @@ No API key / network needed — verification is a pure function over cached OCR.
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.schema import Citation, Field, FieldStatus, Legibility
@@ -64,6 +66,55 @@ def test_noisy_ocr_quote_still_matches_fuzzily():
     )
     out, ok = provenance.verify_field(f, "discharge_medications", ocr_lookup=lookup)
     assert ok is True
+
+
+def _verify(value, *quotes, page_no=2):
+    f = Field(value=value, status=FieldStatus.SOURCED,
+              citations=[Citation(page_no=page_no, quote=q) for q in quotes])
+    verified, flags = provenance.verify_draft({"s": f}, ocr_lookup=lookup)
+    return verified["s"], flags
+
+
+@pytest.mark.parametrize("value, quote, page_no, unsupported", [
+    # a real quote about something else
+    ("Acute myocardial infarction", "ACUTE GASTROENTERITIS", 1, "myocardial, infarction"),
+    ("Sepsis", "DIAGNOSIS", 1, "sepsis"),
+    # one letter of the page is not a source
+    ("Sepsis", "S", 1, "sepsis"),
+    # the right quote, the wrong dose, schedule or result
+    ("TAB RACIPER 80MG 1-0-0", "TAB RACIPER 40MG 1-0-0", 2, "80"),
+    ("TAB RACIPER 40MG 1-0-1", "TAB RACIPER 40MG 1-0-0", 2, "1-0-1"),
+    ("Serum sodium 138", "Serum sodium (128 mmol/L)", 1, "138"),
+    # the quote itself is misread: close enough to match, but not what the page says
+    ("Serum sodium 138", "Serum sodium (138 mmol/L)", 1, "138"),
+    # words that look alike are not the same finding
+    ("Acute gastroenteropathy", "ACUTE GASTROENTERITIS", 1, "gastroenteropathy"),
+])
+def test_value_its_quote_does_not_state_is_flagged(value, quote, page_no, unsupported):
+    out, flags = _verify(value, quote, page_no=page_no)
+    assert out.status == FieldStatus.PENDING  # never asserted
+    assert out.value == value                 # but the clinician still sees it
+    assert [f.reason for f in flags] == ["value_not_supported"]
+    assert f"does not support: {unsupported}." in flags[0].detail
+
+
+@pytest.mark.parametrize("value, quotes", [
+    ("Tab. Raciper 40 mg, 1 - 0 - 0", ["TAB RACIPER 40MG 1-0-0"]),
+    ("Raciper 40.0mg for 7 days", ["RACIPER 40MG 1-0-0 for 7 days"]),
+    ("Raciper before food", ["TAB RACIPER", "for 7 days before food"]),
+])
+def test_same_facts_written_differently_stay_sourced(value, quotes):
+    out, flags = _verify(value, *quotes)
+    assert (out.status, flags) == (FieldStatus.SOURCED, [])
+
+
+def test_dose_of_one_drug_does_not_vouch_for_another():
+    page = {1: "TAB AAA 5MG 1-0-0\nTAB BBB 40MG 0-0-1"}
+    quotes = [Citation(1, "TAB AAA 5MG 1-0-0"), Citation(1, "TAB BBB 40MG 0-0-1")]
+    right = "1. TAB AAA 5MG 1-0-0\n2. TAB BBB 40MG 0-0-1"
+    swapped = "1. TAB AAA 40MG 1-0-0\n2. TAB BBB 5MG 0-0-1"
+    assert provenance.unsupported_parts(right, quotes, page.get) == []
+    assert provenance.unsupported_parts(swapped, quotes, page.get) == ["40", "5"]
 
 
 def test_low_legibility_source_is_downgraded_to_pending():
