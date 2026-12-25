@@ -67,6 +67,16 @@ def render_pages(pdf_path: Path, patient_id: str, dpi: int = 120) -> list[Path]:
     return sorted(out_dir.glob("page-*.png"))
 
 
+def _page_png(page_no: int, patient_id: str) -> Optional[Path]:
+    """Find the rendered image of one page. pdftoppm pads page numbers to the
+    width of the last page (page-5, page-05 or page-005), so compare numbers."""
+    for png in config.pages_dir(patient_id).glob("page-*.png"):
+        number = png.stem.rpartition("-")[2]
+        if number.isdecimal() and int(number) == page_no:
+            return png
+    return None
+
+
 # --- Caching ---------------------------------------------------------------
 
 def _image_hash(png_path: Path) -> str:
@@ -161,13 +171,9 @@ def extract_page(page_no: int, patient_id: str) -> dict[str, Any]:
     Raises on transport/parse failure so the calling tool converts it to a
     ToolResult.failure — a failed read is never treated as an empty page.
     """
-    png_path = config.pages_dir(patient_id) / f"page-{page_no:02d}.png"
-    if not png_path.exists():
-        # poppler may zero-pad differently for >99 pages; find it loosely.
-        matches = list(config.pages_dir(patient_id).glob(f"page-*{page_no}.png"))
-        if not matches:
-            raise FileNotFoundError(f"Rendered page {page_no} not found for {patient_id}")
-        png_path = matches[0]
+    png_path = _page_png(page_no, patient_id)
+    if png_path is None:
+        raise FileNotFoundError(f"Rendered page {page_no} not found for {patient_id}")
 
     key = _cache_key(png_path, "extract")
     cached = _cache_load(patient_id, key)
@@ -186,14 +192,9 @@ def extract_page(page_no: int, patient_id: str) -> dict[str, Any]:
 def get_cached_ocr(page_no: int, patient_id: str) -> Optional[str]:
     """Return the cached OCR text for a page if it has been extracted, else None.
     The provenance verifier uses this as the corpus a quote must appear in."""
-    pages = config.pages_dir(patient_id)
-    if not pages.exists():
+    png_path = _page_png(page_no, patient_id)
+    if png_path is None:
         return None
-    candidates = list(pages.glob(f"page-{page_no:02d}.png")) or list(
-        pages.glob(f"page-*{page_no}.png")
-    )
-    if not candidates:
-        return None
-    key = _cache_key(candidates[0], "extract")
+    key = _cache_key(png_path, "extract")
     cached = _cache_load(patient_id, key)
     return cached.get("ocr_text") if cached else None
