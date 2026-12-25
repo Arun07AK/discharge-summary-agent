@@ -21,6 +21,10 @@ def test_reviewer_only_reformats_no_new_facts():
     assert "cancer" not in edited["secondary_diagnoses"].lower()
 
 
+def test_reviewer_reads_kco_as_one_abbreviation():
+    assert reviewer.review_section("x", "K/C/O thyroid disorder") == "known case of thyroid disorder"
+
+
 def test_memory_distills_factfree_hints():
     mem = CorrectionMemory()
     draft = {"secondary_diagnoses": "HTN"}
