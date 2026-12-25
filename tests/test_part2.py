@@ -30,7 +30,8 @@ def test_memory_distills_factfree_hints():
     assert len(mem) >= 1
 
 
-def test_learning_improves_match_and_preserves_facts():
+def test_learning_improves_match_and_preserves_facts(tmp_path, monkeypatch):
+    monkeypatch.setattr(eh, "OUT", tmp_path)  # leave the published outputs/part2 files alone
     summary = eh.run()
     before, after = summary["before"], summary["after"]
     assert after["section_match_rate"] >= before["section_match_rate"]
