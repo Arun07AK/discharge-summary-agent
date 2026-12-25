@@ -1,9 +1,13 @@
 """Robustness tests (Hard requirement #8): failed != empty; never fake success."""
 
+import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
 
 from src import tools
 from src.schema import ToolResult
@@ -44,6 +48,43 @@ def test_drug_interaction_lookup_finds_known_pair():
 def test_drug_interaction_lookup_empty_when_safe():
     raw = tools._raw_drug_interaction_lookup(["TAB PARACETAMOL"])
     assert raw == []
+
+
+@pytest.mark.parametrize("line, drug", [
+    ("TAB. EMESET 8MG 1-0-1 2 DAYS", "ondansetron"),
+    ("3) Tab.Oflox-TZ BD", "ofloxacin"),
+    ("TAB PAN 40", "pantoprazole"),
+    ("PANTOCID 40", "pantoprazole"),
+    ("Pantoprazole sodium 40mg", "pantoprazole"),
+    ("RACIPER 20", "esomeprazole"),
+    # These only start with the same letters as the brand "Pan".
+    ("PANADOL 500", "panadol"),
+    ("Pancreatin 10000 units", "pancreatin"),
+    ("Pantothenic acid", "pantothenicacid"),
+])
+def test_prescription_line_is_reduced_to_its_drug(line, drug):
+    assert tools._normalize_drug(line) == drug
+
+
+def test_interaction_in_the_shipped_discharge_list_is_found():
+    draft = json.loads((REPO / "outputs/patient2/draft.json").read_text())
+    meds = draft["sections"]["discharge_medications"]["value"].splitlines()
+    found = tools._raw_drug_interaction_lookup(meds)
+    assert [f["drugs"] for f in found] == [["ofloxacin", "ondansetron"]]
+
+
+def test_two_proton_pump_inhibitors_are_still_reported():
+    found = tools._raw_drug_interaction_lookup(["TAB PAN 40", "TAB RACIPER 40"])
+    assert [f["severity"] for f in found] == ["minor"]
+
+
+def test_reconcile_ignores_how_the_dose_is_written():
+    out = tools._raw_reconcile_meds(
+        ["TAB ZINCOVIT 1-1-1", "TAB METFORMIN BD"],
+        ["TAB. ZINCOVIT 1-1-1 3 DAYS", "METFORMIN 500MG BD"],
+    )
+    assert out["added"] == out["stopped"] == []
+    assert len(out["continued"]) == 2
 
 
 def test_reconcile_detects_added_and_stopped():

@@ -11,7 +11,9 @@ prove the recovery paths in the demo and in tests.
 
 from __future__ import annotations
 
+import itertools
 import random
+import re
 import time
 from typing import Any, Callable, Optional
 
@@ -101,30 +103,45 @@ _INTERACTION_DB: dict[frozenset[str], dict[str, str]] = {
         "severity": "minor",
         "note": "Duplicate proton-pump inhibitor therapy; review for redundancy.",
     },
+    frozenset({"esomeprazole", "pantoprazole"}): {
+        "severity": "minor",
+        "note": "Duplicate proton-pump inhibitor therapy; review for redundancy.",
+    },
 }
 
 # Map common brand names in the data to generic tokens the DB understands.
 _BRAND_TO_GENERIC = {
-    "raciper": "rabeprazole",
+    "raciper": "esomeprazole",
     "emeset": "ondansetron",
     "oflox": "ofloxacin",
     "ofloxtz": "ofloxacin",
     "pan": "pantoprazole",
     "pantop": "pantoprazole",
+    "pantocid": "pantoprazole",
+    "pantodac": "pantoprazole",
 }
+# Generic names map to themselves, so "PANTOPRAZOLE SODIUM" is still pantoprazole.
+_KNOWN_DRUGS = {g: g for pair in _INTERACTION_DB for g in pair} | _BRAND_TO_GENERIC
 
 
 _FORM_PREFIXES = ("tab", "cap", "inj", "syp", "tablet", "capsule")
+_SCHEDULE_WORDS = ("od", "bd", "bid", "tds", "tid", "qid", "hs", "sos", "stat", "prn")
 
 
 def _normalize_drug(name: str) -> str:
-    # Drop dosage-form words ("TAB", "CAP", ...) so "TAB OFLOX TZ" -> "ofloxtz".
-    words = [w for w in name.lower().split() if w not in _FORM_PREFIXES]
-    token = "".join(ch for w in words for ch in w if ch.isalpha())
-    for brand, generic in _BRAND_TO_GENERIC.items():
-        if token.startswith(brand):
-            return generic
-    return token
+    """Reduce a prescription line to the drug it names, so that
+    "1. TAB. OFLOX TZ 1-0-1 5 DAYS" and "Oflox-TZ" both give "ofloxacin"."""
+    name = re.sub(r"^\s*\d+\s*[.)]\s*", "", name.lower())  # list number
+    words = [w for w in re.findall(r"[^\W_]+", name) if w not in _FORM_PREFIXES]
+    # The name stops where the dose or the schedule starts.
+    drug = list(itertools.takewhile(
+        lambda w: not w[0].isdigit() and w not in _SCHEDULE_WORDS, words
+    ))
+    letters = ["".join(ch for ch in w if ch.isalpha()) for w in drug or words]
+    letters = [w for w in letters if w]
+    if letters and letters[0] in _KNOWN_DRUGS:
+        return _KNOWN_DRUGS[letters[0]]
+    return "".join(letters)
 
 
 def _raw_drug_interaction_lookup(meds: list[str]) -> list[dict[str, Any]]:

@@ -199,7 +199,7 @@ re-discovered 3 of the 4 hidden reviewer rules from edit deltas alone.
 src/        config, schema, ingestion, provenance (safety core), tools, agent, policy,
             verification, summary, trace, cli, llm
 learning/   simulated_reviewer, reward, memory, eval_harness
-tests/      provenance · tool_failure · loop_cap · part2   (28 tests, no API key needed)
+tests/      provenance · tool_failure · loop_cap · part2   (40 tests, no API key needed)
 outputs/    per-patient draft.json / draft.md / trace.jsonl / cache  +  part2/curve.png
 ```
 
