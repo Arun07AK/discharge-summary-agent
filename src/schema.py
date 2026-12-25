@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 class FieldStatus(str, enum.Enum):
     SOURCED = "sourced"      # value backed by a verified verbatim quote
-    PENDING = "pending"      # result exists but is awaited / low-confidence handwriting
+    PENDING = "pending"      # awaited, low-confidence handwriting, or not fully supported
     MISSING = "missing"      # not found in any document
     CONFLICT = "conflict"    # two+ sources disagree; we do NOT pick one
 

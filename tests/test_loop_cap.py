@@ -8,7 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import config
+import pytest
+
+from src import config, tools, verification
 from src.agent import DischargeAgent
 from src.schema import Action, AgentState, Legibility, PageEntry, ToolResult
 from src.trace import Tracer
@@ -82,6 +84,35 @@ def test_emit_blocked_until_meds_reconciled():
     assert state.tool_call_counts.get("reconcile_meds", 0) >= 1
     # The first emit must have been blocked (not finalized on call #1).
     assert calls["n"] >= 3
+
+
+@pytest.mark.parametrize("lookup_fails, reason, severity", [
+    (False, "drug_interaction", "escalate"),
+    (True, "interaction_check_failed", "review"),
+])
+def test_discharge_list_is_checked_for_interactions_if_the_agent_did_not(
+    monkeypatch, lookup_fails, reason, severity
+):
+    meds = "1. TAB. OFLOX 200MG 1-0-1\n2. TAB. EMESET 8MG 1-0-1"
+    monkeypatch.setattr(verification, "_ocr_lookup_for", lambda patient_id: lambda page_no: meds)
+
+    def policy(state, schemas):
+        if not state.sections["discharge_medications"].value:
+            return Action(reasoning="record", action="update_section", expected_signal="x",
+                          args={"section": "discharge_medications", "value": meds, "status": "sourced",
+                                "citations": [{"page_no": 1, "quote": meds}]})
+        if state.tool_call_counts.get("reconcile_meds", 0) == 0:
+            return Action(reasoning="reconcile", action="reconcile_meds",
+                          args={"admission_meds": [], "discharge_meds": []}, expected_signal="x")
+        return Action(reasoning="finish", action="emit_draft", args={}, expected_signal="finish")
+
+    registry = _stub_tools()
+    registry["drug_interaction_lookup"] = tools.with_robustness(
+        tools._raw_drug_interaction_lookup, tool_name="lookup", failure_rate=0.0, force_fail=lookup_fails
+    )
+    state = DischargeAgent("t", policy, registry, _tracer(), max_steps=10).run(_index())
+    assert state.sections["discharge_medications"].status.value == "sourced"
+    assert [(f.reason, f.severity) for f in state.flags] == [(reason, severity)]
 
 
 def test_repeated_open_question_auto_flags():

@@ -346,13 +346,47 @@ class DischargeAgent:
                              f"{len(new_flags)} field(s) unverifiable; re-planning instead of finalizing.")
             return {"passed": False, "issues": [f.to_dict() for f in new_flags]}, \
                 "fix or downgrade unverifiable fields, then emit again"
-        # passed (or only soft low-confidence flags)
+        # passed (or only soft flags, see provenance.SOFT_REASONS)
         for f in new_flags:
             if f not in state.flags:
                 state.flags.append(f)
+        # Same kind of backstop as the reconciliation gate: the discharge list
+        # never goes out without an interaction check.
+        if state.tool_call_counts.get("drug_interaction_lookup", 0) == 0:
+            self._forced_interaction_check(state)
         state.done = True
         self.tracer.note(state.step, "verified", "Draft passed provenance verification.")
         return {"passed": True}, "draft finalized for clinician review"
+
+    @staticmethod
+    def _discharge_meds(state: AgentState) -> list[str]:
+        fld = state.sections.get("discharge_medications")
+        if not fld or not fld.value:
+            return []
+        return [ln.strip(" 0123456789.") for ln in fld.value.splitlines() if ln.strip()]
+
+    def _forced_interaction_check(self, state: AgentState) -> None:
+        """Backstop interaction check when the agent never ran one."""
+        meds = self._discharge_meds(state)
+        if not meds:
+            return
+        state.tool_call_counts["drug_interaction_lookup"] = 1
+        res = self.tools["drug_interaction_lookup"](meds)
+        state.add_observation("forced_interaction_check", res.data if res.ok else {"error": res.error_kind})
+        if not res.ok:
+            state.flags.append(
+                Flag(section="discharge_medications", reason="interaction_check_failed",
+                     detail="The drug interaction check failed, so the discharge list is unchecked.",
+                     severity="review")
+            )
+        for hit in res.data or []:
+            state.flags.append(
+                Flag(section="discharge_medications", reason="drug_interaction",
+                     detail=f"{' + '.join(hit['drugs'])} ({hit['severity']}): {hit['note']}",
+                     severity="escalate")
+            )
+        self.tracer.note(state.step, "forced_interaction_check",
+                         f"Backstop interaction check run; {len(res.data or [])} interaction(s) flagged.")
 
     def _forced_reconciliation(self, state: AgentState) -> None:
         """Backstop med reconciliation when the agent tried to emit without it.
@@ -362,10 +396,7 @@ class DischargeAgent:
         surfaces a flag for changes (since no documented reason was attached).
         The system enforces the SAFETY STEP; it does not invent clinical content.
         """
-        discharge_fld = state.sections.get("discharge_medications")
-        discharge_meds: list[str] = []
-        if discharge_fld and discharge_fld.value:
-            discharge_meds = [ln.strip(" 0123456789.") for ln in discharge_fld.value.splitlines() if ln.strip()]
+        discharge_meds = self._discharge_meds(state)
 
         admission_meds: list[str] = []
         med_pages = [p.page_no for p in state.page_index if p.doc_type_guess == "medication_record" and p.extracted]

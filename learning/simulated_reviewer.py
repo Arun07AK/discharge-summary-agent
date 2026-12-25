@@ -29,8 +29,8 @@ _ABBREVIATIONS = {
     r"\bT2DM\b": "Type 2 Diabetes Mellitus",
     r"\bUTI\b": "Urinary Tract Infection",
     r"\bAGE\b": "Acute Gastroenteritis",
+    r"\bK/C/O\b": "known case of",  # before C/O, which it contains
     r"\bC/O\b": "complains of",
-    r"\bK/C/O\b": "known case of",
     r"\bNKDA\b": "No Known Drug Allergies",
     r"\bIV\b": "intravenous",
     r"\bBD\b": "twice daily",
